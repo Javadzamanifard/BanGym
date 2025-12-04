@@ -7,10 +7,13 @@ django-allauth==65.13.1
 django-bootstrap5==25.3
 django-ckeditor==6.7.3
 django-crispy-forms==2.5
+django-jalali-date==2.0.0
 django-js-asset==3.1.2
 django-rosetta==0.10.2
 environs==14.5.0
 idna==3.11
+jalali_core==1.0.0
+jdatetime==5.2.0
 kavenegar==1.1.2
 marshmallow==4.1.0
 mysqlclient==2.2.7
