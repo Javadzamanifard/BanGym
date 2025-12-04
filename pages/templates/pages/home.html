@@ -1,0 +1,153 @@
+{% extends "_base.html" %}
+{% load static %}
+
+{% block title %}خانه - باشگاه بدنسازی بان{% endblock %}
+
+{% block CSS %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+<style>
+body { background: red !important; }
+</style>
+
+{% block content %}
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-inner container">
+    <div class="hero-left">
+      <h1 class="hero-title">باشگاه بدنسازی بان</h1>
+      <p class="hero-sub">با برنامه‌های تمرینی اختصاصی، مربیان حرفه‌ای و تجهیزات روز دنیا — مسیرتان به بهترین نسخه‌ی خودتان همین‌جا شروع می‌شود.</p>
+
+      <div class="hero-actions">
+        {% if not user.is_authenticated %}
+          <a href="{% url 'accounts:custom_signup' %}" class="btn btn-primary main-cta">عضویت رایگان</a>
+          <a href="{% url 'account_login' %}" class="btn btn-outline">ورود</a>
+        {% else %}
+          <a href="#" class="btn btn-primary main-cta">پروفایل من</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <!-- تصویر یا کارت کوتاه اطلاعات -->
+      <div class="hero-card">
+        <img src="{% static 'img/hero-trainer.jpg' %}" alt="مربی باشگاه" class="hero-img">
+        <div class="hero-card-body">
+          <h4>شروع با جلسه آزمایشی رایگان</h4>
+          <p>تمرین اول را رایگان تجربه کن — رزرو سریع، ظرفیت محدود.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- FEATURES (row cards) -->
+<section class="container section">
+  <h2 class="section-title">امکانات باشگاه</h2>
+
+  <div class="features">
+    <div class="feature-row">
+      <div class="feature-icon"><i class="bi bi-dumbbell"></i></div>
+      <div class="feature-body">
+        <h5>تجهیزات پیشرفته</h5>
+        <p>دستگاه‌های به‌روز برای تمرینات قدرتی و هوازی، مناسب برای همه سطوح.</p>
+      </div>
+    </div>
+
+    <div class="feature-row">
+      <div class="feature-icon"><i class="bi bi-person-bounding-box"></i></div>
+      <div class="feature-body">
+        <h5>مربیان حرفه‌ای</h5>
+        <p>مربیان دارای مجوز و تجربه؛ برنامه‌ریزی اختصاصی برای هر هدف.</p>
+      </div>
+    </div>
+
+    <div class="feature-row">
+      <div class="feature-icon"><i class="bi bi-egg-fried"></i></div>
+      <div class="feature-body">
+        <h5>مشاوره تغذیه ورزشی</h5>
+        <p>برنامه غذایی تخصصی بر اساس آنالیز بدنی و هدف شما.</p>
+      </div>
+    </div>
+
+    <div class="feature-row">
+      <div class="feature-icon"><i class="bi bi-cup-hot"></i></div>
+      <div class="feature-body">
+        <h5>کافه ورزشی</h5>
+        <p>نوشیدنی‌های انرژی‌زا، اسموتی پروتئینی و میان‌وعده‌های سالم.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAINERS (row cards) -->
+<section class="container section">
+  <h2 class="section-title">مربیان ما</h2>
+
+  <div class="trainers">
+    <div class="trainer-row">
+      <img src="https://via.placeholder.com/160x160?text=آرش" alt="آرش رضایی" class="trainer-img">
+      <div class="trainer-body">
+        <h5>آرش رضایی</h5>
+        <p>مربی بدنسازی تخصصی — برنامه‌سازی برای افزایش حجم و قدرت.</p>
+      </div>
+    </div>
+
+    <div class="trainer-row">
+      <img src="https://via.placeholder.com/160x160?text=سارا" alt="سارا محمودی" class="trainer-img">
+      <div class="trainer-body">
+        <h5>سارا محمودی</h5>
+        <p>یوگا و فیتنس — تمرکز روی انعطاف و تعادل جسمی-ذهنی.</p>
+      </div>
+    </div>
+
+    <div class="trainer-row">
+      <img src="https://via.placeholder.com/160x160?text=مهدی" alt="مهدی کاظمی" class="trainer-img">
+      <div class="trainer-body">
+        <h5>مهدی کاظمی</h5>
+        <p>تمرینات قدرتی و هوازی — برنامه‌های کاردیو ترکیبی و کراس‌فیت.</p>
+      </div>
+    </div>
+
+    <div class="trainer-row">
+      <img src="https://via.placeholder.com/160x160?text=فرزانه" alt="فرزانه نوری" class="trainer-img">
+      <div class="trainer-body">
+        <h5>فرزانه نوری</h5>
+        <p>متخصص تغذیه — تنظیم رژیم برای بهبود عملکرد و بازیابی سریع.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS / CTA BAR -->
+<section class="cta-bar">
+  <div class="container cta-inner">
+    <div class="cta-text">
+      <h3>آماده‌ای شروع کنی؟ جلسه اول رایگان!</h3>
+      <p>همین حالا ثبت‌نام کن و یک برنامه تمرینی رایگان دریافت کن.</p>
+    </div>
+
+    <div class="cta-actions">
+      {% if not user.is_authenticated %}
+        <a href="{% url 'accounts:custom_signup' %}" class="btn btn-primary big-cta">عضویت</a>
+      {% else %}
+        <a href="#" class="btn btn-outline">رفتن به پروفایل</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER NOTE -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div>© ۱۴۰۴ باشگاه بدنسازی بان — تمامی حقوق محفوظ است.</div>
+    <div class="footer-links">
+      <a href="#">قوانین</a> •
+      <a href="#">تماس با ما</a> •
+      <a href="#">درباره ما</a>
+    </div>
+  </div>
+</footer>
+
+{% endblock %}

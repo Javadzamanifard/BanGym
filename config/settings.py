@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     
     # Local apps 
     'accounts',
+    'pages',
     
     # ThirdParty apps
     'allauth',
@@ -160,3 +161,10 @@ AUTH_USER_MODEL = 'accounts.CustomUser'
 # ======================== Bootstrap ========================
 CRISPY_ALLOWED_TEMPLAATE_PACKS = 'bootstrap5'
 CRISPY_TEMPLATE_PACK = 'bootstrap5'
+
+# ======================== Static and Media ========================
+STATIC_URL = '/static/'
+STATICFILES_DIRS = [BASE_DIR / "static"]
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
