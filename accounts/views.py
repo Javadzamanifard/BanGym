@@ -14,12 +14,17 @@ def custom_signup_view(request):
         form = CustomSignupForm(request.POST)
         if form.is_valid():
             username = form.cleaned_data.get('username')
+            email = form.cleaned_data.get('email')
             phone = form.cleaned_data.get('phone')
             password = form.cleaned_data.get('password1')
             if CustomUser.objects.filter(phone=phone).exists():
                 messages.error(request, 'این شماره قبلاً ثبت شده است!')
                 return redirect('account_login')
-            user = CustomUser.objects.create_user(username=username, phone=phone, password=password)
+            user = CustomUser.objects.create_user(  
+                                                    username=username,
+                                                    email = email,
+                                                    phone=phone, 
+                                                    password=password)
             user.save()
             otp = user.otp_generator()
             request.session['phone'] = phone
