@@ -1,0 +1,58 @@
+{% extends "_base.html" %}
+{% load crispy_forms_tags %}
+{% load static  i18n%}
+{% block title %}{% trans "Signup" %}{% endblock %}
+
+{% block CSS %}
+<link rel="stylesheet" href="{% static 'css/signup.css' %}">
+{% endblock CSS %}
+
+{% block content %}
+<div class="signup-page">
+    <div class="signup-card card shadow-lg border-0 rounded-4 p-4">
+        <!-- عنوان -->
+        <h2 class="text-center fw-bold mb-2 text-primary-strong">
+            {% trans " عضویت در باشگاه بدنسازی بان" %}
+        </h2>
+        <!-- هدر کارت -->
+        {% comment %} <h3>{% trans "Create account" %}</h3> {% endcomment %}
+
+        <!-- فرم ثبت‌نام -->
+        <form method="post" novalidate>
+            {% csrf_token %}
+            <div class="row g-3">
+                <div class="col-md-6">
+                    {{ form.username|as_crispy_field }}
+                </div>
+                <div class="col-md-6">
+                    {{ form.email|as_crispy_field }}
+                </div>
+                <div class="col-md-6">
+                    {{ form.phone|as_crispy_field }}
+                </div>
+                <div class="col-md-6">
+                    {{ form.password1|as_crispy_field }}
+                </div>
+            </div>
+
+            <!-- دکمه ثبت‌نام -->
+            <div class="d-grid mt-4">
+                <button type="submit" class="btn btn-primary btn-lg rounded-pill">
+                    {% trans "Registration" %}
+                </button>
+            </div>
+        </form>
+
+        <!-- فوتر کارت -->
+        <div class="text-center mt-3">
+            <p class="mb-0">{% trans "Have an account?" %}
+                <a href="{% url 'account_login' %}" class="text-primary">{% trans "Login" %}</a>
+            </p>
+                    <!-- جمله CTA -->
+        <p class="text-center mt-3 cta-text">
+            {% trans "به خانواده بدنسازان خوش آمدید 💪" %}
+        </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

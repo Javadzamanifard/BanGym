@@ -1,6 +1,8 @@
 asgiref==3.11.0
 Django==6.0
 django-allauth==65.13.1
+django-bootstrap5==25.3
+django-crispy-forms==2.5
 environs==14.5.0
 marshmallow==4.1.0
 mysqlclient==2.2.7

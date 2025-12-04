@@ -47,6 +47,8 @@ INSTALLED_APPS = [
     # ThirdParty apps
     'allauth',
     'allauth.account',
+    'crispy_forms',
+    'crispy_bootstrap5',
 ]
 SITE_ID = 1
 AUTHENTICATION_BACKENDS = (
@@ -154,3 +156,7 @@ ACCOUNT_LOGOUT_REDIRECT_URL = '/'
 
 # ======================== AuthUser model ========================
 AUTH_USER_MODEL = 'accounts.CustomUser'
+
+# ======================== Bootstrap ========================
+CRISPY_ALLOWED_TEMPLAATE_PACKS = 'bootstrap5'
+CRISPY_TEMPLATE_PACK = 'bootstrap5'
