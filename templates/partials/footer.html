@@ -18,9 +18,11 @@
       <h5>دسترسی سریع</h5>
       <ul>
         <li><a href="{% url 'pages:home' %}">خانه</a></li>
-        <li><a href="{% url 'accounts:custom_signup' %}">عضویت</a></li>
-        <li><a href="{% url 'account_login' %}">ورود</a></li>
         <li><a href="#">درباره ما</a></li>
+        {% if not user.is_authenticated %}
+          <li><a href="{% url 'accounts:custom_signup' %}">عضویت</a></li>
+          <li><a href="{% url 'account_login' %}">ورود</a></li>
+        {% endif %}
       </ul>
     </div>
 
