@@ -51,6 +51,8 @@ INSTALLED_APPS = [
     'crispy_forms',
     'crispy_bootstrap5',
     'rosetta',
+    'ckeditor',
+    'ckeditor_uploader',
 ]
 SITE_ID = 1
 AUTHENTICATION_BACKENDS = (
@@ -177,3 +179,16 @@ MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 # development
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+# ======================== Ckeditor ========================
+CKEDITOR_UPLOAD_PATH = "uploads/"
+CKEDITOR_IMAGE_BACKEND = "pillow"
+# Optional: پیکربندی toolbar
+CKEDITOR_CONFIGS = {
+    'default': {
+        'toolbar': 'full',
+        'height': 300,
+        'width': '100%',
+        'extraPlugins': ','.join(['codesnippet', 'uploadimage']),
+    },
+}

@@ -5,13 +5,16 @@ crispy-bootstrap5==2025.6
 Django==6.0
 django-allauth==65.13.1
 django-bootstrap5==25.3
+django-ckeditor==6.7.3
 django-crispy-forms==2.5
+django-js-asset==3.1.2
 django-rosetta==0.10.2
 environs==14.5.0
 idna==3.11
 kavenegar==1.1.2
 marshmallow==4.1.0
 mysqlclient==2.2.7
+pillow==12.0.0
 polib==1.2.0
 python-dotenv==1.2.1
 requests==2.32.5
