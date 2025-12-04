@@ -1,0 +1,55 @@
+{% load static %}
+
+{% block CSS %}
+<link rel="stylesheet" href="{% static 'css/footer.css' %}">
+{% endblock CSS %}
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+
+    <!-- ستون 1: لوگو و معرفی -->
+    <div class="footer-col footer-logo">
+      <a href="{% url 'pages:home' %}"><span class="logo-icon">🏋️‍♂️</span> باشگاه بان</a>
+      <p>بهترین مکان برای ساختن بدنی سالم، قوی و ایده‌آل با تجهیزات روز دنیا و مربیان حرفه‌ای.</p>
+    </div>
+
+    <!-- ستون 2: دسترسی سریع -->
+    <div class="footer-col">
+      <h5>دسترسی سریع</h5>
+      <ul>
+        <li><a href="{% url 'pages:home' %}">خانه</a></li>
+        <li><a href="{% url 'accounts:custom_signup' %}">عضویت</a></li>
+        <li><a href="{% url 'account_login' %}">ورود</a></li>
+        <li><a href="#">درباره ما</a></li>
+      </ul>
+    </div>
+
+    <!-- ستون 3: تماس با ما -->
+    <div class="footer-col contact">
+    <h5>تماس با ما</h5>
+    <ul>
+        <li>📞 ۰۹۱۲-۱۲۳-۴۵۶۷</li>
+        <li>✉ info@bangym.ir</li>
+        <li>🏢 تهران، خیابان مثال، پلاک ۱۲۳</li>
+    </ul>
+    </div>
+
+
+    <!-- ستون 4: شبکه‌های اجتماعی -->
+    <div class="footer-col">
+      <h5>ما را دنبال کنید</h5>
+      <div class="social-icons">
+        <a href="#"><i class="bi bi-instagram"></i></a>
+        <a href="#"><i class="bi bi-telegram"></i></a>
+        <a href="#"><i class="bi bi-youtube"></i></a>
+        <a href="#"><i class="bi bi-facebook"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- کپی‌رایت -->
+  <div class="footer-bottom">
+    <p>© ۱۴۰۴ باشگاه بدنسازی بان – تمامی حقوق محفوظ است.</p>
+  </div>
+</footer>

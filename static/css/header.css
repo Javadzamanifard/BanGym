@@ -1,0 +1,157 @@
+/* --------- HEADER --------- */
+.site-header{
+  background: #fff;
+  position: sticky;
+  top:0;
+  z-index:1000;
+  padding: 10px 0;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.08); /* سایه ملایم و انحنا */
+  border-bottom-left-radius: 42px;  /* انحنا گوشه چپ پایین */
+  border-bottom-right-radius: 42px; /* انحنا گوشه راست پایین */
+  transition: all 0.3s ease;
+}
+
+.header-inner{
+  display:flex;
+  justify-content: space-between;
+  align-items:center;
+  gap:20px;
+  max-width:1140px;
+  margin:0 auto;
+  flex-wrap:wrap;
+}
+
+/* لوگو */
+.header-logo a{
+  font-size: 1.6rem;
+  font-weight:800;
+  color: #e63946;
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.logo-icon{
+  font-size:1.8rem;
+}
+
+/* جستجو */
+.header-search form{
+  display:flex;
+  align-items:center;
+  border:2px solid #e63946;
+  border-radius: 50px;
+  overflow:hidden;
+  transition: all 0.3s ease;
+}
+.header-search input{
+  padding:8px 14px;
+  border:none;
+  outline:none;
+  width:220px;
+  font-size:0.95rem;
+  transition: width 0.3s ease;
+}
+.header-search input:focus{
+  width:280px;
+}
+.header-search button{
+  background:#e63946;
+  color:#fff;
+  border:none;
+  padding:8px 12px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* پروفایل */
+.profile-dropdown{
+  position: relative;
+}
+.profile-dropdown .dropdown-menu{
+  position:absolute;
+  top: calc(100% + 6px); /* کمی فاصله پایین تر */
+  right: -30px; /* کمی به راست کشیده شده */
+  background:#fff;
+  border:1px solid #ddd;
+  border-radius:8px;
+  min-width:180px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.15);
+  display:flex;
+  flex-direction:column;
+  opacity:0;
+  visibility:hidden;
+  transform: translateY(-10px);
+  transition: all 0.4s ease; /* سرعت باز شدن/محو شدن کمتر */
+  z-index:1000;
+}
+.profile-dropdown:hover .dropdown-menu{
+  opacity:1;
+  visibility:visible;
+  transform: translateY(0); /* حرکت نرم به پایین */
+}
+.profile-dropdown .dropdown-menu li a{
+  display:block;
+  padding:10px 14px;
+  text-decoration:none;
+  color:#333;
+  font-size:0.95rem;
+  transition: background 0.3s, color 0.3s;
+}
+.profile-dropdown .dropdown-menu li a:hover{
+  background:#e63946;
+  color:#fff;
+}
+
+
+/* همبرگر موبایل */
+.hamburger{
+  display:none;
+  background:none;
+  border:none;
+  font-size:1.5rem;
+  cursor:pointer;
+}
+.profile-btn{
+  background:#f1f1f1;         /* رنگ روشن برای برجسته شدن */
+  border:1px solid #ddd;       /* حاشیه نرم */
+  border-radius:8px;           /* گوشه‌های گرد */
+  font-size:1rem;              /* کمی بزرگتر */
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:6px;                     /* فاصله بین آیکون و نام */
+  color:#333;
+  padding:8px 16px;            /* بزرگتر و راحت‌تر کلیک میشه */
+  transition: all 0.3s ease;
+}
+
+.profile-btn:hover{
+  background:#e63946;           /* تغییر رنگ هنگام hover */
+  color:#fff;
+}
+
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:900px){
+  .header-inner{
+    flex-direction:column;
+    gap:10px;
+  }
+  .header-search input{
+    width:180px;
+  }
+}
+@media(max-width:600px){
+  .header-search input{
+    width:140px;
+  }
+  .hamburger{
+    display:block;
+  }
+  .header-profile{
+    display:none;
+  }
+}

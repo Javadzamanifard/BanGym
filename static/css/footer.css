@@ -1,0 +1,101 @@
+/* --------- FOOTER --------- */
+.site-footer{
+  background:#1f1f1f;
+  color:#fff;
+  padding:40px 0 20px;
+  font-size:0.95rem;
+  line-height:1.6;
+  border-top-left-radius:42px;   /* انحنای بالا گوشه چپ */
+  border-top-right-radius:42px;  /* انحنای بالا گوشه راست */
+  box-shadow: 0 -6px 12px rgba(0,0,0,0.08); /* سایه ملایم بالا */
+  position: relative;
+}
+
+.footer-inner{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:30px;
+  max-width:1140px;
+  margin:0 auto;
+}
+.footer-col{
+  flex:1 1 220px;
+  min-width:220px;
+}
+.footer-logo a{
+  font-size:1.4rem;
+  font-weight:700;
+  color:#e63946;
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.footer-col h5{
+  font-size:1.1rem;
+  margin-bottom:12px;
+  color:#f1f1f1;
+}
+.footer-col ul{
+  list-style:none;
+  padding:0;
+}
+.footer-col ul li{
+  margin-bottom:8px;
+}
+.footer-col ul li a{
+  color:#ccc;
+  text-decoration:none;
+  transition: color 0.3s;
+}
+.footer-col ul li a:hover{
+  color:#e63946;
+  /* ستون تماس با ما */
+.footer-col.contact{
+  text-align:right; /* راست‌چین کردن کل محتویات این ستون */
+}
+
+.footer-col.contact ul li{
+  direction: rtl;   /* شماره و متن راست به چپ */
+  unicode-bidi: embed; /* جلوگیری از بهم ریختن متن با آیکون‌ها */
+}
+
+}
+
+/* شبکه‌های اجتماعی */
+.social-icons{
+  display:flex;
+  gap:12px;
+}
+.social-icons a{
+  color:#ccc;
+  font-size:1.2rem;
+  transition: all 0.3s ease;
+}
+.social-icons a:hover{
+  color:#e63946;
+  transform: scale(1.2);
+}
+
+/* کپی رایت */
+.footer-bottom{
+  text-align:center;
+  padding-top:15px;
+  border-top:1px solid #333;
+  margin-top:20px;
+  font-size:0.9rem;
+  color:#aaa;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:900px){
+  .footer-inner{
+    flex-direction:column;
+    gap:20px;
+    text-align:center;
+  }
+  .social-icons{
+    justify-content:center;
+  }
+}
