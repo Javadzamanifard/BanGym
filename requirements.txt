@@ -1,11 +1,17 @@
 asgiref==3.11.0
+certifi==2025.11.12
+charset-normalizer==3.4.4
 Django==6.0
 django-allauth==65.13.1
 django-bootstrap5==25.3
 django-crispy-forms==2.5
 environs==14.5.0
+idna==3.11
+kavenegar==1.1.2
 marshmallow==4.1.0
 mysqlclient==2.2.7
 python-dotenv==1.2.1
+requests==2.32.5
 sqlparse==0.5.4
 tzdata==2025.2
+urllib3==2.5.0

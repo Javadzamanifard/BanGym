@@ -1,0 +1,6 @@
+<h2>تایید شماره موبایل</h2>
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="otp" placeholder="کد تایید">
+    <button type="submit">تایید</button>
+</form>
