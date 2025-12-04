@@ -1,4 +1,8 @@
 asgiref==3.11.0
 Django==6.0
+environs==14.5.0
+marshmallow==4.1.0
+mysqlclient==2.2.7
+python-dotenv==1.2.1
 sqlparse==0.5.4
 tzdata==2025.2

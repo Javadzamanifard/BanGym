@@ -5,3 +5,4 @@
 *.sqlite3
 .env
 /media/
+DataBaseHelp.txt
