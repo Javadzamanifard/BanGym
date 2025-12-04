@@ -1,6 +1,28 @@
-<h2>تایید شماره موبایل</h2>
-<form method="post">
-    {% csrf_token %}
-    <input type="text" name="otp" placeholder="کد تایید">
-    <button type="submit">تایید</button>
-</form>
+{% load static %}
+{% block CSS %}
+<link rel="stylesheet" href="{% static 'css/verify.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="verify-section">
+  <div class="container">
+    <div class="verify-card">
+      <h2>تایید شماره همراه</h2>
+      <p>لطفاً کد ۴ رقمی ارسال شده به شماره <strong>{{ phone }}</strong> را وارد کنید.</p>
+      
+      <form method="post">
+        {% csrf_token %}
+        <input type="text" name="otp" placeholder="کد تایید">
+        <button type="submit">تایید</button>
+    </form>
+
+
+      <div class="resend">
+        <p>کد را دریافت نکرده‌اید؟ <a href="{% url 'accounts:resend_otp' %}">ارسال دوباره</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock content %}

@@ -7,6 +7,7 @@ from accounts.models import CustomUser
 
 from django.utils import timezone
 
+from django.contrib.auth import login
 
 def custom_signup_view(request):
     if request.method == 'POST':
@@ -60,10 +61,11 @@ def verify_otp_view(request):
             return redirect('accounts:resend_otp')
             # return redirect('accounts:custom_signup')
         if otp == user.otp_code:
-            user.is_active = True
+            user.is_phone_verified = True
             user.otp_code = None
             user.otp_expiry = None
             user.save()
+            login(request, user, backend='django.contrib.auth.backends.ModelBackend')
             # پاک کردن session
             request.session.pop('phone', None)
             request.session.pop('enter_otp', 0)
