@@ -152,8 +152,8 @@ ACCOUNT_FORMS = {
     'signup': 'accounts.forms.CustomSignupForm',
 }
 ACCOUNT_SESSION_REMEMBER = True
-LOGIN_REDIRECT_URL = '/'
-ACCOUNT_LOGOUT_REDIRECT_URL = '/'
+LOGIN_REDIRECT_URL = 'pages:home'
+ACCOUNT_LOGOUT_REDIRECT_URL = 'pages:home'
 
 # ======================== AuthUser model ========================
 AUTH_USER_MODEL = 'accounts.CustomUser'
@@ -165,6 +165,7 @@ CRISPY_TEMPLATE_PACK = 'bootstrap5'
 # ======================== Static and Media ========================
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / "static"]
-
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
+# development
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'

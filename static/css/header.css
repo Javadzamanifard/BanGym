@@ -155,3 +155,20 @@
     display:none;
   }
 }
+
+
+/* دکمه ورود در هدر */
+.header-profile .btn-outline {
+  background: none;
+  border: 2px solid #e63946; /* حاشیه قرمز باشگاهی */
+  color: #e63946;             /* متن قرمز */
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.header-profile .btn-outline:hover {
+  background: #e63946; /* پس‌زمینه قرمز هنگام hover */
+  color: #fff;         /* متن سفید هنگام hover */
+}
