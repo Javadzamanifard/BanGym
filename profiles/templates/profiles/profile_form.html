@@ -61,7 +61,7 @@
 
             <div class="col-md-8">
                 {{ profile_form.bio.label_tag }}
-                {{ profile_form.bio }}
+                {{ profile_form.bio | safe }}
             </div>
 
             <div class="col-md-4 text-center">

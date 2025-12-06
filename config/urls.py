@@ -15,11 +15,23 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path, include
+from django.urls import path, include, reverse_lazy
 from django.conf import settings
 from django.conf.urls.static import static
+from django.views.generic import TemplateView
+
+from allauth.account.views import PasswordChangeView
 
 urlpatterns = [
+    path('password-reset/complete/', 
+        TemplateView.as_view(template_name='account/password_reset_from_key_done.html'), 
+        name="password_reset_complete"
+    ),
+    path(
+        'accounts/password/change/',
+        PasswordChangeView.as_view(success_url=reverse_lazy('pages:home')),
+        name='account_change_password',
+    ),
     path('admin/', admin.site.urls),
     path('', include('pages.urls')),
     path('accounts/', include('allauth.urls')),

@@ -59,7 +59,9 @@
 <section class="about-cta">
     <h2>آماده‌ای شروع کنی؟</h2>
     <p>همین امروز ثبت‌نام کن و اولین قدم رو بردار!</p>
-    <a href="{% url 'accounts:custom_signup' %}" class="btn">ثبت نام</a>
+    {% if not user.is_authenticated %}
+        <a href="{% url 'accounts:custom_signup' %}" class="btn">ثبت نام</a>
+    {% endif %}
 </section>
 
 {% endblock %}
