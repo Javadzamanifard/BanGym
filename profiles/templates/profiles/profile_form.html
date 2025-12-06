@@ -1,0 +1,105 @@
+{% extends "_base.html" %}
+{% load static %}
+
+{% block title %}ویرایش پروفایل{% endblock %}
+
+{% block content %}
+<div class="container mt-5" dir="rtl">
+
+    <div class="card shadow-lg border-0 rounded-4 p-4" style="max-width: 900px; margin: auto;">
+
+        <h2 class="fw-bold text-center mb-4">ویرایش اطلاعات پروفایل</h2>
+
+        <form method="POST" enctype="multipart/form-data" class="row g-4">
+            {% csrf_token %}
+
+            <!--  USER INFO  -->
+            <div class="col-12 mb-4">
+                <h5 class="fw-bold mb-3 border-end pe-3">اطلاعات حساب کاربری</h5>
+            </div>
+
+            <div class="col-md-6">
+                {{ user_form.first_name.label_tag }}
+                {{ user_form.first_name }}
+            </div>
+
+            <div class="col-md-6">
+                {{ user_form.last_name.label_tag }}
+                {{ user_form.last_name }}
+            </div>
+
+            <div class="col-md-6">
+                {{ user_form.email.label_tag }}
+                {{ user_form.email }}
+            </div>
+
+            <div class="col-md-6">
+                {{ user_form.phone.label_tag }}
+                {{ user_form.phone }}
+            </div>
+
+            <div class="col-md-6">
+                {{ user_form.gender.label_tag }}
+                {{ user_form.gender }}
+            </div>
+
+            <div class="col-md-6">
+                {{ user_form.birth_date.label_tag }}
+                {{ user_form.birth_date }}
+            </div>
+
+
+            <!--  PROFILE INFO  -->
+            <div class="col-12 mt-4 mb-3">
+                <h5 class="fw-bold mb-3 border-end pe-3">اطلاعات پروفایل</h5>
+            </div>
+
+            <div class="col-md-8">
+                {{ profile_form.bio.label_tag }}
+                {{ profile_form.bio }}
+            </div>
+
+            <div class="col-md-4 text-center">
+                <label class="form-label d-block">تصویر پروفایل</label>
+
+                {% if profile_form.instance.avatar %}
+                    <img src="{{ profile_form.instance.avatar.url }}" 
+                         class="rounded-circle border mb-2"
+                         style="width: 130px; height:130px; object-fit:cover;">
+                {% else %}
+                    <img src="{% static 'img/default-avatar.png' %}" 
+                         class="rounded-circle border mb-2"
+                         style="width: 130px; height:130px; object-fit:cover;">
+                {% endif %}
+
+                {{ profile_form.avatar }}
+            </div>
+
+            <div class="col-12 text-center mt-4">
+                <button type="submit" class="btn btn-primary px-5 py-2">
+                    ذخیره تغییرات
+                </button>
+            </div>
+        </form>
+
+    </div>
+
+</div>
+
+<style>
+    form input, form textarea, form select {
+        width: 100%;
+        border-radius: 12px;
+        padding: 8px 12px;
+        border: 1px solid #ddd;
+        transition: .2s;
+    }
+
+    form input:focus, form textarea:focus, form select:focus {
+        border-color: #7b2ff7;
+        box-shadow: 0 0 8px rgba(123, 47, 247, .3);
+    }
+
+</style>
+
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "_base.html" %}
+{% load static i18n %}
+{% load jalali_tags %}
+
+{% block title %}Profile{% endblock %}
+
+{% block CSS %}
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+{% endblock CSS %}
+
+{% block content %}
+<div class="profile-container">
+    <div class="profile-card">
+        <!-- بنر متحرک -->
+        <div class="profile-banner animated-gradient"></div>
+
+        <!-- اواتار -->
+        <div class="avatar-wrapper">
+            {% if profile.avatar %}
+                <img src="{{ profile.avatar.url }}" alt="Avatar" class="avatar">
+            {% else %}
+                <div class="avatar avatar-placeholder">
+                    {{ user.username|slice:":1"|upper }}
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- نام و badge -->
+        <div class="profile-header text-center">
+            <h2 class="profile-name">{{ profile.get_fullname }}</h2>
+            <p class="profile-username">@{{ user.username }}</p>
+        </div>
+
+        <!-- بیو -->
+        <div class="bio-section text-center">
+            <h3>Biography</h3>
+            {% if profile.bio %}
+                <p>{{ profile.bio|safe }}</p>
+            {% else %}
+                <p class="bio-empty">There is no biography recorded for this user.</p>
+            {% endif %}
+        </div>
+
+        <!-- اطلاعات کاربری -->
+        <div class="info-section">
+            <div class="info-item"><span class="icon">📧</span> <strong>Email:</strong> {{ user.email }}</div>
+            <div class="info-item"><span class="icon">📞</span> <strong>Phone:</strong> {{ user.phone|default:"ثبت نشده" }}</div>
+            <div class="info-item"><span class="icon">📅</span> <strong>Date Joined:</strong> {{ user.date_joined|to_jalali:'%Y/%m/%d' }}</div>
+            <div class="info-item"><span class="icon">🎂</span> <strong>Birth Date:</strong> {% if user.birth_date %}{{ user.birth_date|to_jalali:"%Y/%m/%d" }}{% else %}Not registered{% endif %}</div>
+        </div>
+
+        <!-- دکمه‌ها -->
+        {% if user.is_authenticated and user == request.user %}
+            <div class="profile-buttons">
+                <a href="{% url 'profiles:update' %}" class="btn btn-edit">Edit Profile</a>
+                <a href="{% url 'pages:home' %}" class="btn btn-home">Back to Home</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock content %}

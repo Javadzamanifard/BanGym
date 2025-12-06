@@ -29,7 +29,12 @@
             <i class="bi bi-caret-down-fill"></i>
           </button>
           <ul class="dropdown-menu">
-            <li><a href="#">پروفایل من</a></li>
+            {% if user.is_authenticated %}
+              {% comment %} {% if user.profile.slug %} {% endcomment %}
+                  <li><a href="{% url 'profiles:detail' user.profile.slug %}">پروفایل من</a></li>
+              {% comment %} {% endif %} {% endcomment %}
+            {% endif %}
+
             <li><a href="{% url 'account_change_password' %}">تغییر رمز عبور</a></li>
             <li><a href="{% url 'account_logout' %}">خروج</a></li>
           </ul>

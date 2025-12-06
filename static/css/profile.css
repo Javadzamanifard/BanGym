@@ -1,0 +1,192 @@
+/* کانتینر */
+.profile-container {
+    display: flex;
+    justify-content: center;
+    padding: 50px 20px;
+    background-color: #f0f2f5;
+}
+
+/* کارت */
+.profile-card {
+    background: #fff;
+    width: 100%;
+    max-width: 600px;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    overflow: hidden;
+    position: relative;
+    text-align: center;
+    padding-bottom: 30px;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.profile-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+}
+
+/* بنر متحرک */
+.profile-banner {
+    height: 160px;
+    background: linear-gradient(270deg, #6a11cb, #2575fc, #ff6a00, #ff0080);
+    background-size: 800% 800%;
+    animation: gradientAnimation 15s ease infinite;
+}
+
+@keyframes gradientAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* اواتار */
+.avatar-wrapper {
+    position: relative;
+    margin-top: -80px;
+}
+
+.avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 5px solid #fff;
+    object-fit: cover;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.avatar:hover {
+    transform: scale(1.1);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+}
+
+.avatar-placeholder {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ccc;
+    color: #fff;
+    font-size: 50px;
+}
+
+/* نام و badge */
+.profile-header {
+    margin-top: 20px;
+}
+
+.profile-name {
+    font-size: 30px;
+    font-weight: bold;
+    color: #333;
+}
+
+.profile-username {
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-weight: bold;
+    margin-top: 5px;
+    font-size: 15px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.badge.teacher {
+    background: linear-gradient(90deg, #34d399, #059669);
+}
+
+.badge.student {
+    background: linear-gradient(90deg, #60a5fa, #2563eb);
+}
+
+.badge:hover {
+    transform: scale(1.15);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+}
+
+/* بیو */
+.bio-section {
+    margin: 25px 20px;
+}
+
+.bio-section h3 {
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.bio-section p {
+    color: #666;
+    line-height: 1.7;
+}
+
+.bio-empty {
+    font-style: italic;
+    color: #aaa;
+}
+
+/* اطلاعات کاربری */
+.info-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0 30px;
+    text-align: left;
+}
+
+.info-item {
+    padding: 12px 15px;
+    border-radius: 12px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    display: flex;
+    align-items: center;
+}
+
+.info-item:hover {
+    background-color: #f9f9f9;
+    transform: translateX(5px);
+}
+
+.info-item .icon {
+    margin-right: 10px;
+    font-size: 18px;
+}
+
+/* دکمه‌ها */
+.profile-buttons {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.btn {
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-edit {
+    background-color: #6a11cb;
+    color: #fff;
+}
+
+.btn-edit:hover {
+    background-color: #2575fc;
+    transform: scale(1.05);
+}
+
+.btn-home {
+    background-color: #f3f4f6;
+    color: #333;
+}
+
+.btn-home:hover {
+    background-color: #e5e7eb;
+    transform: scale(1.05);
+}
