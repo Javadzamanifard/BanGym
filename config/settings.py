@@ -42,10 +42,12 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     
     'jalali_date',
+    'django.contrib.humanize',
     # Local apps 
     'accounts',
     'pages',
     'profiles',
+    'persiantranslation',
     
     # ThirdParty apps
     'allauth',
