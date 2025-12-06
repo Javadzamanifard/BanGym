@@ -1,0 +1,65 @@
+{% extends "_base.html" %}
+{% load static %}
+
+{% block title %}درباره ما{% endblock %}
+
+{% block CSS %}
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="about-hero">
+    <div class="overlay"></div>
+    <div class="hero-text">
+        <h1>باشگاه بدنسازی BAN GYM</h1>
+        <p>قدرت، انگیزه، پیشرفت — مسیر تو از همین‌جا شروع می‌شود.</p>
+    </div>
+</section>
+
+<section class="about-content container">
+    <h2>ما کی هستیم؟</h2>
+    <p>
+        باشگاه Ban Gym با هدف ارتقای سطح سلامت، تناسب اندام و بهبود سبک زندگی
+        در سال ۱۴۰۳ فعالیت خود را آغاز کرد. ما معتقدیم ورزش فقط یک انتخاب نیست؛
+        بلکه یک سرمایه‌گذاری روی زندگیست.
+    </p>
+
+    <h2>چرا ما را انتخاب کنید؟</h2>
+    <ul>
+        <li>مربیان حرفه‌ای و دارای مدرک بین‌المللی</li>
+        <li>برنامه‌های اختصاصی برای هر سطح آمادگی</li>
+        <li>امکانات پیشرفته و محیطی استاندارد</li>
+        <li>پشتیبانی کامل و مشاوره رایگان</li>
+        <li>پلن‌های اشتراک ماهانه، سه ماهه و سالانه</li>
+    </ul>
+
+    <h2>ماموریت ما</h2>
+    <p>
+        ارائه بهترین تجربه ورزشی برای ورزشکاران و ایجاد یک فضای دوستانه و تخصصی جهت رسیدن به اهداف ذهنی و جسمانی.
+    </p>
+
+    <div class="about-stats">
+        <div class="stat-box">
+            <h3>+ ۲۰۰۰</h3>
+            <span>ورزشکار فعال</span>
+        </div>
+        <div class="stat-box">
+            <h3>+ ۱۵</h3>
+            <span>مربی متخصص</span>
+        </div>
+        <div class="stat-box">
+            <h3>+ ۵۰</h3>
+            <span>برنامه تمرینی</span>
+        </div>
+    </div>
+
+</section>
+
+<section class="about-cta">
+    <h2>آماده‌ای شروع کنی؟</h2>
+    <p>همین امروز ثبت‌نام کن و اولین قدم رو بردار!</p>
+    <a href="{% url 'accounts:custom_signup' %}" class="btn">ثبت نام</a>
+</section>
+
+{% endblock %}

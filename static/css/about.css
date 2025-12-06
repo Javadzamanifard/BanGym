@@ -1,0 +1,147 @@
+body {
+    direction: rtl;
+    font-family: "IRANSans", sans-serif;
+    background: #fafafa;
+}
+
+/* ---------------- HERO ---------------- */
+
+.about-hero {
+    position: relative;
+    background: url('../img/gym-bg.jpg') center/cover no-repeat;
+    height: 65vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom-left-radius: 60px;
+    border-bottom-right-radius: 60px;
+    overflow: hidden;
+}
+
+.about-hero .overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(180deg, rgba(0,0,0,0.4), rgba(0,0,0,0.75));
+}
+
+.hero-text {
+    position: relative;
+    text-align: center;
+    color: #fff;
+}
+
+.hero-text h1 {
+    font-size: 50px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.hero-text p {
+    font-size: 22px;
+    opacity: .9;
+}
+
+/* ---------------- CONTENT ---------------- */
+
+.about-content {
+    max-width: 1000px;
+    margin: auto;
+    padding: 60px 20px;
+}
+
+.about-content h2 {
+    color: #222;
+    margin-top: 30px;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.about-content p,
+.about-content ul {
+    font-size: 18px;
+    color: #555;
+    line-height: 1.8;
+}
+
+.about-content ul li {
+    margin-bottom: 8px;
+}
+
+/* ---------------- STATS ---------------- */
+
+.about-stats {
+    margin-top: 60px;
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.stat-box {
+    background: #ffffff;
+    color: #111;
+    padding: 30px 50px;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 4px 25px rgba(0,0,0,0.10);
+    transition: all .25s ease-in-out;
+}
+
+.stat-box h3 {
+    font-size: 36px;
+    margin-bottom: 5px;
+    font-weight: 800;
+}
+
+.stat-box span {
+    font-size: 16px;
+    opacity: .7;
+}
+
+
+.stat-box:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 10px 45px rgba(0,0,0,0.2);
+}
+
+
+/* ---------------- CTA ---------------- */
+
+.about-cta {
+    background: linear-gradient(90deg, #e63946, #d62828);
+    color: #fff;
+    text-align: center;
+    padding: 70px 0;
+    margin-top: 60px;
+    border-top-left-radius: 50px;
+    border-top-right-radius: 50px;
+}
+
+.about-cta h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.about-cta p {
+    font-size: 18px;
+    opacity: .95;
+}
+
+.about-cta .btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 40px;
+    color: #fff;
+    border: 2px solid #fff;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 20px;
+    transition: .3s;
+}
+
+.about-cta .btn:hover {
+    background: #fff;
+    color: #d62828;
+    transform: translateY(-5px);
+}
