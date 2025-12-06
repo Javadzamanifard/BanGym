@@ -46,7 +46,7 @@
             <div class="info-item"><span class="icon">📧</span> <strong>Email:</strong> {{ user.email }}</div>
             <div class="info-item"><span class="icon">📞</span> <strong>Phone:</strong> {{ user.phone|default:"ثبت نشده" }}</div>
             <div class="info-item"><span class="icon">📅</span> <strong>Date Joined:</strong> {{ user.date_joined|to_jalali:'%Y/%m/%d' }}</div>
-            <div class="info-item"><span class="icon">🎂</span> <strong>Birth Date:</strong> {% if user.birth_date %}{{ user.birth_date|to_jalali:"%Y/%m/%d" }}{% else %}Not registered{% endif %}</div>
+            <div class="info-item"><span class="icon">🎂</span> <strong>Birth Date:</strong> {% if user.birth_date %}{{ user.birth_date|date:"Y/m/d"  }}{% else %}Not registered{% endif %}</div>
         </div>
 
         <!-- دکمه‌ها -->

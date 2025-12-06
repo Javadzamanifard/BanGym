@@ -39,6 +39,8 @@ def profile_update_view(request):
             messages.success(request, _('Your profile has been successfully updated.'))
             return redirect(profile.get_absolute_url())
         else:
+            print(user_form.errors)
+            print(profile_form.errors)
             messages.error(request, _('Please check the form for errors.'))
     else:
         user_form = UserUpdateForm(instance=request.user)
