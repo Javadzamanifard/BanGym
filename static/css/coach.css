@@ -1,0 +1,154 @@
+/* کارت افقی مربی - حرفه‌ای با افکت */
+.coach-card-horizontal {
+    display: flex;
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.coach-card-horizontal:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+/* تصویر مربی */
+.coach-image {
+    flex: 0 0 250px;
+    overflow: hidden;
+    position: relative;
+}
+
+.coach-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.coach-card-horizontal:hover .coach-image img {
+    transform: scale(1.05);
+}
+
+/* اطلاعات مربی */
+.coach-info {
+    padding: 2rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.coach-info h2 {
+    font-size: 2rem;
+    margin-bottom: 0.3rem;
+    color: #343a40;
+}
+
+.specialty {
+    font-size: 1.1rem;
+    color: #0d6efd;
+    margin-bottom: 1rem;
+}
+
+.rating-status {
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #495057;
+}
+
+.rating-status i {
+    color: gold;
+    margin-left: 0.3rem;
+}
+
+.status.available {
+    color: #198754;
+    font-weight: bold;
+}
+
+.status.reserved {
+    color: #ffc107;
+    font-weight: bold;
+}
+
+/* بیوگرافی */
+.bio h4 {
+    font-size: 1.3rem;
+    color: #343a40;
+    margin-bottom: 0.3rem;
+}
+
+.bio p {
+    font-size: 1rem;
+    color: #495057;
+    line-height: 1.7;
+}
+
+/* جزئیات */
+.details {
+    font-size: 1rem;
+    color: #6c757d;
+}
+
+.detail {
+    margin-bottom: 0.5rem;
+}
+
+/* دکمه رزرو با افکت حرکت */
+.reserve-btn {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    padding: 12px 30px;
+    background: #198754;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.reserve-btn:hover {
+    background: #157347;
+    transform: translateY(-2px);
+}
+
+.reserve-btn .btn-hover-effect {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.15);
+    transition: all 0.4s ease;
+}
+
+.reserve-btn:hover .btn-hover-effect {
+    left: 0;
+}
+
+/* رسپانسیو موبایل */
+@media (max-width: 768px) {
+    .coach-card-horizontal {
+        flex-direction: column;
+    }
+
+    .coach-image {
+        flex: 0 0 auto;
+        height: 250px;
+    }
+
+    .coach-info {
+        padding: 1.5rem;
+    }
+
+    .reserve-btn {
+        width: 100%;
+        text-align: center;
+    }
+}

@@ -279,3 +279,75 @@ html,body{
   .trainer-img{ width:88px; height:88px; }
   .container{ width: calc(100% - 28px); padding: 0 14px; }
 }
+
+
+/* --------- SECTION: TRAINERS --------- */
+
+/* استایل اصلی کارت مربی */
+.coach-card {
+    /* طراحی شیک و گوشه‌های گرد */
+    border: 1px solid #f1f1f1;
+    border-radius: 15px;
+    background: #ffffff;
+    
+    /* تنظیمات انیمیشن: بسیار مهم برای حرکت نرم */
+    transition: all 0.3s ease-in-out; 
+    
+    /* سایه ملایم برای حالت عادی */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+}
+
+/* افکت جذاب هنگام شناور شدن کرسر (Hover) */
+.coach-card:hover {
+    /* 1. حرکت به سمت بالا (تکان خوردن) */
+    transform: translateY(-5px); 
+    
+    /* 2. سایه قوی‌تر برای برجسته شدن */
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15); 
+}
+
+/* استایل تصویر آواتار */
+.coach-card img {
+    /* تصویر گرد مربی */
+    border: 4px solid #e63946; /* حاشیه قرمز باشگاهی برای برجسته شدن */
+    padding: 3px;
+    transition: all 0.3s ease;
+}
+
+.coach-card:hover img {
+    /* کمی بزرگ شدن تصویر در حالت هاور */
+    transform: scale(1.05); 
+}
+
+/* استایل عنوان و تخصص */
+.coach-card .card-title {
+    color: #333;
+    font-size: 1.25rem;
+    margin-bottom: 5px;
+}
+
+.coach-card p.text-primary {
+    /* رنگ تخصص */
+    color: #e63946 !important; 
+    font-weight: 600;
+}
+
+/* استایل امتیازدهی */
+.coach-card .rating {
+    font-size: 1rem;
+    color: #ffc107; /* رنگ ستاره زرد */
+    margin-bottom: 15px;
+}
+
+/* استایل دکمه پروفایل */
+.coach-card .btn-outline-primary {
+    border-color: #e63946;
+    color: #e63946;
+    transition: all 0.3s ease;
+}
+
+.coach-card .btn-outline-primary:hover {
+    background-color: #e63946;
+    color: #fff;
+}

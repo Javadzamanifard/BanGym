@@ -1,0 +1,57 @@
+{% extends "_base.html" %}
+{% load static jalali_tags %}
+{% load i18n %}
+{% load humanize convert_EnNum_to_FaNum %}
+
+{% block title %}مربی: {{ coach.user.fullname|default:coach.user.username }}{% endblock %}
+
+{% block CSS %}
+<link rel="stylesheet" href="{% static 'css/coach.css' %}">
+{% endblock CSS %}
+
+{% block content %}
+<div class="container my-5" dir="rtl">
+    <div class="coach-card-horizontal shadow-lg">
+
+        <!-- تصویر مربی -->
+        <div class="coach-image">
+            <img src="{% if coach.user.profile.avatar %}{{ coach.user.profile.avatar.url }}{% else %}{% static 'img/default-avatar.png' %}{% endif %}"
+                 alt="{{ coach.user.fullname|default:coach.user.username }}">
+        </div>
+
+        <!-- اطلاعات مربی -->
+        <div class="coach-info">
+            <h2>{{ coach.user.fullname|default:coach.user.username }}</h2>
+            <p class="specialty">{{ coach.get_specialty_display }}</p>
+
+            <div class="rating-status d-flex align-items-center">
+                <i class="bi bi-star-fill"></i>
+                <span class="rating">{{ coach.average_rating|floatformat:1 }}</span>
+                <span class="status ms-3 {% if coach.is_available %}available{% else %}reserved{% endif %}">
+                    {% if coach.is_available %}در دسترس{% else %}رزرو شده{% endif %}
+                </span>
+            </div>
+
+            <div class="bio mb-3">
+                <h4><i class="bi bi-file-earmark-text me-2"></i>بیوگرافی</h4>
+                <p>{{ coach.descriptions|safe|default:"بیوگرافی ثبت نشده است." }}</p>
+            </div>
+
+            <div class="details d-flex flex-wrap mb-3">
+                {% comment %} <div class="detail me-4">
+                    <span>{{ coach.hourly_rate|en2fa|intcomma:False }} {% trans "Per hour" %}</span>
+                </div> {% endcomment %}
+                <div class="detail">
+                    <i class="bi bi-calendar-check me-1"></i>
+                    <span>{{ coach.user.date_joined|to_jalali:'%Y/%m/%d' }}</span>
+                </div>
+            </div>
+
+            <a href="#" class="btn reserve-btn">
+                رزرو جلسه با {{ coach.user.first_name|default:coach.user.username }}
+                <span class="btn-hover-effect"></span>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

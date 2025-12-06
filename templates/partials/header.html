@@ -8,11 +8,12 @@
   <div class="container header-inner">
 
     <!-- راست: لوگو / نام باشگاه -->
-    <div class="header-logo">
-      <a href="{% url 'pages:home' %}"><span class="logo-icon">🏋️‍♂️</span> باشگاه بان</a>
+    <div class="header-left-group"> 
+      <div class="header-logo">
+          <a href="{% url 'pages:home' %}"><span class="logo-icon">🏋️‍♂️</span> باشگاه بان</a>
+      </div>
     </div>
-
-    <!-- وسط: جستجو -->
+<!-- وسط: جستجو -->
     <div class="header-search">
       <form action="#" method="get">
         <input type="text" name="q" placeholder="جستجو..." />

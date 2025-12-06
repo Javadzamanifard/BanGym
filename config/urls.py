@@ -39,6 +39,7 @@ urlpatterns = [
     path('pages/', include('pages.urls')),
     path('rosetta/', include('rosetta.urls')),
     path('profiles/', include('profiles.urls')),
+    path('gym/', include('gym.urls')),
 ]
 # For the development environment
 if settings.DEBUG:

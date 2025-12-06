@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     'pages',
     'profiles',
     'persiantranslation',
+    'gym',
     
     # ThirdParty apps
     'allauth',

@@ -1,0 +1,41 @@
+{% extends "_base.html" %}
+{% load static %}
+
+{% block title %}لیست مربیان باشگاه{% endblock %}
+
+{% block content %}
+<div class="container my-5" dir="rtl">
+    <h1 class="fw-bold mb-4 border-bottom pb-2">لیست مربیان باشگاه</h1>
+
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for coach in coaches %}
+            <div class="col">
+                <div class="card h-100 shadow-sm coach-card">
+                    <div class="card-body text-center">
+                        {# تصویر آواتار مربی #}
+                        <img src="{% static 'img/default-avatar.png' %}" 
+                             alt="{{ coach.user.fullname|default:coach.user.username }}" 
+                             class="rounded-circle mb-3" 
+                             style="width: 100px; height: 100px; object-fit: cover;">
+                        
+                        <h5 class="card-title fw-bold">{{ coach.user.fullname|default:coach.user.username }}</h5>
+                        <p class="text-primary">{{ coach.get_specialty_display }}</p>
+                        
+                        <div class="rating mb-3">
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <span class="fw-bold">{{ coach.average_rating|floatformat:1 }}</span>
+                        </div>
+
+                        {# دکمه مشاهده جزئیات که به ویوی coach_detail می‌رود #}
+                        <a href="{% url 'gym:coach_detail' coach_slug=coach.slug %}" class="btn btn-outline-primary w-100">
+                            مشاهده پروفایل
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p>در حال حاضر مربی فعالی در سیستم ثبت نشده است.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

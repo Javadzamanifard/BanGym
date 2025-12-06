@@ -29,7 +29,7 @@
     <div class="hero-right">
       <!-- تصویر یا کارت کوتاه اطلاعات -->
       <div class="hero-card">
-        <img src="{% static 'images/12.jpg' %}" alt="مربی باشگاه" class="hero-img">
+        <img src="{% static 'images/BanGym.png' %}" alt="مربی باشگاه" class="hero-img">
         <div class="hero-card-body">
           <h4>شروع با جلسه آزمایشی رایگان</h4>
           <p>تمرین اول را رایگان تجربه کن — رزرو سریع، ظرفیت محدود.</p>
@@ -81,40 +81,39 @@
 <!-- TRAINERS (row cards) -->
 <section class="container section">
   <h2 class="section-title">مربیان ما</h2>
+<div class="container my-5" dir="rtl">
 
-  <div class="trainers">
-    <div class="trainer-row">
-      <img src="https://via.placeholder.com/160x160?text=آرش" alt="آرش رضایی" class="trainer-img">
-      <div class="trainer-body">
-        <h5>آرش رضایی</h5>
-        <p>مربی بدنسازی تخصصی — برنامه‌سازی برای افزایش حجم و قدرت.</p>
-      </div>
-    </div>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for coach in coaches %}
+            <div class="col">
+                <div class="card h-100 shadow-sm coach-card">
+                    <div class="card-body text-center">
+                        {# تصویر آواتار مربی #}
+                        <img src="{% if coach.user.profile.avatar %}{{ coach.user.profile.avatar.url }}{% else %}{% static 'img/default-avatar.png' %}{% endif %}"
+                             alt="{{ coach.user.fullname|default:coach.user.username }}" 
+                             class="rounded-circle mb-3" 
+                             style="width: 100px; height: 100px; object-fit: cover;">
+                        
+                        <h5 class="card-title fw-bold">{{ coach.user.fullname|default:coach.user.username }}</h5>
+                        <p class="text-primary">{{ coach.get_specialty_display }}</p>
+                        
+                        <div class="rating mb-3">
+                            <i class="bi bi-star-fill text-warning"></i>
+                            <span class="fw-bold">{{ coach.average_rating|floatformat:1 }}</span>
+                        </div>
 
-    <div class="trainer-row">
-      <img src="https://via.placeholder.com/160x160?text=سارا" alt="سارا محمودی" class="trainer-img">
-      <div class="trainer-body">
-        <h5>سارا محمودی</h5>
-        <p>یوگا و فیتنس — تمرکز روی انعطاف و تعادل جسمی-ذهنی.</p>
-      </div>
+                        {# دکمه مشاهده جزئیات که به ویوی coach_detail می‌رود #}
+                        <a href="{% url 'gym:coach_detail' coach_slug=coach.slug %}" class="btn btn-outline-primary w-100">
+                            مشاهده پروفایل
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p>در حال حاضر مربی فعالی در سیستم ثبت نشده است.</p>
+        {% endfor %}
     </div>
-
-    <div class="trainer-row">
-      <img src="https://via.placeholder.com/160x160?text=مهدی" alt="مهدی کاظمی" class="trainer-img">
-      <div class="trainer-body">
-        <h5>مهدی کاظمی</h5>
-        <p>تمرینات قدرتی و هوازی — برنامه‌های کاردیو ترکیبی و کراس‌فیت.</p>
-      </div>
-    </div>
-
-    <div class="trainer-row">
-      <img src="https://via.placeholder.com/160x160?text=فرزانه" alt="فرزانه نوری" class="trainer-img">
-      <div class="trainer-body">
-        <h5>فرزانه نوری</h5>
-        <p>متخصص تغذیه — تنظیم رژیم برای بهبود عملکرد و بازیابی سریع.</p>
-      </div>
-    </div>
-  </div>
+</div>
 </section>
 
 <!-- PLANS / CTA BAR -->
