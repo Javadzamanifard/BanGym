@@ -1,0 +1,113 @@
+/* از راست به چپ */
+body {
+    direction: rtl;
+    font-family: iran-sans, sans-serif;
+    background: #f3f4f6;      /* 👈 خاکستری خیلی روشن */
+}
+
+/* container */
+.sub-wrapper {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 15px;
+}
+
+/* انیمیشن */
+.fade-in {
+    animation: fadeIn .6s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px);}
+    to   { opacity: 1; transform: translateY(0);}
+}
+
+/* کارت اصلی */
+.sub-card,
+.no-sub {
+    background: #ffffff;      /* 👈 کارت سفید */
+    border-radius: 18px;
+    padding: 30px 25px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    border: 1px solid #e5e7eb;
+}
+
+/* عنوان */
+.sub-title {
+    font-size: 22px;
+    margin-bottom: 25px;
+    color: #d97706;   /* 👈 طلایی / نارنجی تیره */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* آیکون دمبل */
+.icon-dumbbell {
+    background-image: url("/static/img/dumbbell.svg");
+    width: 26px;
+    height: 26px;
+    display: inline-block;
+    background-size: cover;
+}
+
+/* ردیف اطلاعات */
+.sub-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 14px 0;
+    font-size: 16px;
+    color: #374151;
+}
+
+.sub-label {
+    color: #6b7280;
+}
+
+.sub-value {
+    font-weight: 600;
+}
+
+.highlight {
+    color: #16a34a;
+}
+
+.price {
+    color: #1d4ed8;
+}
+
+/* وضعیت */
+.sub-status {
+    text-align: center;
+    margin-top: 25px;
+    padding: 12px 0;
+    border-radius: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.sub-status.active {
+    background: #4ade80;
+    color: #064e3b;
+}
+
+/* دکمه */
+.sub-btn {
+    display: block;
+    margin-top: 30px;
+    padding: 13px 0;
+    text-align: center;
+    background: #fbbf24;
+    border-radius: 14px;
+    color: #000;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .2s;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.15);
+}
+
+.sub-btn:hover {
+    background: #f59e0b;
+    transform: translateY(-2px);
+    box-shadow: 0px 8px 18px rgba(0,0,0,0.2);
+}

@@ -9,5 +9,6 @@ urlpatterns = [
     path('gallery/', views.gym_gallery_view, name='gallery'),
     path('plans/', views.plan_list, name='list'),
     path('plans/<str:slug>/', views.plan_detail, name='detail'),
+    path('my-subscriptions/', views.my_subscriptions, name='my_subscriptions'),
     # ... آدرس‌های دیگر ...
 ]

@@ -1,6 +1,7 @@
 from django.shortcuts import render, get_object_or_404
-from .models import Coach,GymInfo, Plan
+from .models import Coach,GymInfo, Plan, Subscription
 
+from django.contrib.auth.decorators import login_required
 
 def coach_list_view(request):
     """
@@ -41,3 +42,19 @@ def plan_list(request):
 def plan_detail(request, slug):
     plan = get_object_or_404(Plan, slug=slug, is_active=True)
     return render(request, 'gym/plan_detail.html', {'plan': plan})
+
+
+@login_required
+def my_subscriptions(request):
+    user = request.user
+    subscription = (
+        Subscription.objects
+        .filter(user=user, is_active=True)
+        .select_related('plan')
+        .order_by('-start_date')
+        .first()
+    )
+    context = {
+        'subscription': subscription
+    }
+    return render(request, 'gym/my_subscription.html', context)
