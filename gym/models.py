@@ -359,3 +359,69 @@ class Subscription(models.Model):
     def is_currently_active(self):
         from jdatetime import date as jdate
         return self.is_active and self.start_date <= jdate.today() <= self.end_date
+
+
+class Debtors(models.Model):
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='debtor',
+        verbose_name='کاربر'
+    )
+    last_payment_date = jmodels.jDateField(
+        blank=True,
+        null=True,
+        verbose_name='آخرین تاریخ پرداخت'
+    )
+    is_vip = models.BooleanField(
+        default=False,
+        verbose_name='وضعیت VIP'
+    )
+    created_at = jmodels.jDateTimeField(auto_now_add=True)
+    updated_at = jmodels.jDateTimeField(auto_now=True)
+    
+    DAILY_FEE = 70000  # تومان
+    VIP_THRESHOLD_DAYS = 7  # اگر بدهی بیشتر از 7 روز باشه، VIP نباشه
+    
+    
+    class Meta:
+        verbose_name = 'بدهکار'
+        verbose_name_plural = 'بدهکاران'
+    
+    def __str__(self):
+        return f"{self.user.username} - عضو باشگاه"
+    
+
+    def get_debt_days(self):
+        """
+        تعداد روزهای بدهی
+        """
+        today = jdate.today()
+        if self.last_payment_date:
+            base_date = self.last_payment_date
+        else:
+            base_date = jdate(self.created_at.year, self.created_at.month, self.created_at.day)
+        if today < base_date:
+            return 0
+        return (today - base_date).days
+    
+    def get_debt_amount(self):
+        """مبلغ بدهی را برمی‌گرداند."""
+        return self.get_debt_days() * self.DAILY_FEE
+    
+    def update_vip_status(self, save=True):
+        """
+        بروزرسانی وضعیت VIP
+        """
+        debt_days = self.get_debt_days()
+        new_status = debt_days <= self.VIP_THRESHOLD_DAYS
+        if self.is_vip != new_status:
+            self.is_vip = new_status
+            if save:
+                self.save(update_fields=['is_vip'])
+        return self.is_vip
+    
+    def is_in_good_standing(self):
+        """آیا عضو بدون بدهی است؟"""
+        return self.get_debt_days() == 0
+
