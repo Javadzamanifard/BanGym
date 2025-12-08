@@ -1,6 +1,5 @@
-from .models import Subscription
-from .management.commands.send_subscription_sms import Command
+from django.core.management import call_command
 
 def send_subscription_sms_job():
-    command = Command()
-    command.handle()
+    from django.core.management import call_command
+    call_command('send_subscription_sms')

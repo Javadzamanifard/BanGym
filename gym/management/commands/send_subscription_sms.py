@@ -43,7 +43,7 @@ class Command(BaseCommand):
             # جلوگیری از ارسال پیامک تکراری همان روز
             if message:
                 already_sent = SMSLog.objects.filter(
-                    user=user, subscription=sub, sent_date=today, message=message
+                    user=user, subscription=sub, sent_date=today, 
                 ).exists()
                 if already_sent:
                     self.stdout.write(f"پیامک قبلاً برای {user.username} ارسال شده، رد شد.")

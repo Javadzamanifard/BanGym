@@ -201,4 +201,5 @@ CKEDITOR_CONFIGS = {
 
 CRONJOBS = [
     ('0 9 * * *', 'gym.cron.send_subscription_sms_job')  # هر روز ساعت 9 صبح
+    # ('0 9 * * *', 'gym.management.commands.send_subscription_sms.Command', [], {}) # remove cron.py
 ]
