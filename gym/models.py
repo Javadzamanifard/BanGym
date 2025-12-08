@@ -425,3 +425,14 @@ class Debtors(models.Model):
         """آیا عضو بدون بدهی است؟"""
         return self.get_debt_days() == 0
 
+
+class SMSLog(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    subscription = models.ForeignKey('gym.Subscription', on_delete=models.CASCADE)
+    sent_date = jmodels.jDateField(default=jdate.today)
+    message = models.TextField()
+    
+    class Meta:
+        verbose_name = 'لاگ پیامک'
+        verbose_name_plural = 'لاگ پیامک‌ها'
+        unique_together = ('user', 'subscription', 'sent_date', 'message')
