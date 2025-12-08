@@ -2,16 +2,18 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 from django.utils.text import slugify
 from django.core.exceptions import ValidationError
+from django.conf import settings
+from django.utils import timezone
 
 from accounts.models import CustomUser 
 
 from ckeditor.fields import RichTextField
 
-from django.db import models
-from django.utils.translation import gettext_lazy as _
 from ckeditor.fields import RichTextField
 from django_jalali.db import models as jmodels
 from decimal import Decimal
+from datetime import timedelta
+from jdatetime import date as jdate
 
 
 # --- مدل اصلی اطلاعات باشگاه (Singleton) ---
@@ -279,3 +281,81 @@ class Plan(models.Model):
             final_price = original_price - Decimal(self.discount_value)
         
         return max(final_price, Decimal('0'))
+    
+    def get_active_subscriber_count(self):
+        return self.subscriptions.filter(is_active=True).count()
+    
+    def get_total_subscriber_count(self):
+        return self.subscriptions.count()
+
+
+
+class Subscription(models.Model):
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='subscriptions',
+        verbose_name='کاربر'
+    )
+    plan = models.ForeignKey(
+        Plan,
+        on_delete=models.CASCADE,
+        related_name='subscriptions',
+        verbose_name='پلن اشتراک'
+    )
+    start_date = jmodels.jDateField(
+        verbose_name='تاریخ شروع'
+    )
+    end_date = jmodels.jDateField(
+        verbose_name='تاریخ پایان'
+    )
+    price_paid = models.DecimalField(
+        max_digits=10,
+        decimal_places=0,
+        verbose_name='مبلغ پرداختی'
+    )
+    is_active = models.BooleanField(
+        default=True,
+        verbose_name='فعال'
+    )
+    created_at = jmodels.jDateTimeField(auto_now_add=True)
+    updated_at = jmodels.jDateTimeField(auto_now=True)
+    
+    
+    class Meta:
+        verbose_name = 'اشتراک'
+        verbose_name_plural = 'اشتراک‌ها'
+        ordering = ['-start_date']
+    
+    def __str__(self):
+        return f"{self.user.username} - {self.plan.title}"
+    
+    def save(self, *args, **kwargs):
+        if not self.end_date and self.start_date and self.plan:
+            start_jd = self.start_date  
+            year = start_jd.year
+            month = start_jd.month
+            day = start_jd.day
+            # محاسبه ماه جدید
+            total_months = month + self.plan.duration
+            new_year = year + (total_months - 1) // 12
+            new_month = ((total_months - 1) % 12) + 1
+            # بررسی اینکه آیا روز معتبره (مثلاً 31 اسفند نباشه)
+            try:
+                self.end_date = jdate(new_year, new_month, day)
+            except ValueError:
+                # اگر روز وجود نداشت (مثلاً 31 اسفند)، آخر ماه رو در نظر بگیر
+                if new_month == 12 and (jdate.isleap(new_year)):
+                    max_day = 30  # اسفند کبیسه
+                elif new_month == 12:
+                    max_day = 29  # اسفند ساده
+                elif new_month <= 6:
+                    max_day = 31
+                else:
+                    max_day = 30
+                self.end_date = jdate(new_year, new_month, max_day)
+        super().save(*args, **kwargs)
+    
+    def is_currently_active(self):
+        from jdatetime import date as jdate
+        return self.is_active and self.start_date <= jdate.today() <= self.end_date

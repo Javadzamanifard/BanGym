@@ -1,8 +1,9 @@
 from django.contrib import admin
-from .models import Coach, GymInfo, GymImage, Plan
+from .models import Coach, GymInfo, GymImage, Plan, Subscription
 from django.utils.html import format_html # برای نمایش لینک‌ها یا تصاویر
 from django.urls import reverse # برای تولید آدرس به صورت خودکار
 
+from jalali_date.admin import ModelAdminJalaliMixin
 
 # --- Inline برای گالری تصاویر ---
 class GymImageInline(admin.TabularInline):
@@ -101,7 +102,9 @@ class PlanAdmin(admin.ModelAdmin):
         "discount_type",
         "discount_value",
         "max_users",
-        "is_active"
+        "is_active",
+        'active_subscriber_count',
+        'subscriber_count',
     )
     list_filter = (
         "duration",
@@ -125,3 +128,31 @@ class PlanAdmin(admin.ModelAdmin):
     def get_final_price(self, obj):
         return f"{obj.get_final_price():,} تومان"
     get_final_price.short_description = "قیمت بعد تخفیف"
+    
+    def active_subscriber_count(self, obj):
+        return obj.get_active_subscriber_count()
+    active_subscriber_count.short_description = "تعداد اشتراک‌های فعال"
+    active_subscriber_count.admin_order_field = 'subscriptions__count' 
+    
+    def subscriber_count(self, obj):
+        return obj.get_total_subscriber_count()
+    subscriber_count.short_description = "تعداد اشتراک‌های خریداری شده"
+    subscriber_count.admin_order_field = 'subscriptions__count' 
+
+
+@admin.register(Subscription)
+class SubscriptionAdmin(ModelAdminJalaliMixin, admin.ModelAdmin):
+    list_display = ('get_full_name', 'user__phone', 'plan', 'start_date', 'end_date', 'price_paid', 'is_active')
+    list_filter = ('plan', 'is_active', 'start_date')
+    search_fields = ('user__username', 'plan__title')
+    readonly_fields = ('created_at', 'updated_at')
+    
+    def get_full_name(self, obj):
+        user = obj.user
+        return user.username or user.fullname or user.phone 
+    get_full_name.short_description = 'نام کاربری'
+    
+    # def user_phone(self, obj):
+    #     user = obj.user
+    #     return user.phone
+    # user_phone.short_description = 'شماره همراه'
