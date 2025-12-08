@@ -58,6 +58,7 @@ INSTALLED_APPS = [
     'rosetta',
     'ckeditor',
     'ckeditor_uploader',
+    'django_crontab',
 ]
 SITE_ID = 1
 AUTHENTICATION_BACKENDS = (
@@ -197,3 +198,7 @@ CKEDITOR_CONFIGS = {
         'extraPlugins': ','.join(['codesnippet', 'uploadimage']),
     },
 }
+
+CRONJOBS = [
+    ('0 9 * * *', 'gym.cron.send_subscription_sms_job')  # هر روز ساعت 9 صبح
+]

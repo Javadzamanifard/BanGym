@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Coach, GymInfo, GymImage, Plan, Subscription, Debtors
+from .models import Coach, GymInfo, GymImage, Plan, Subscription, Debtors, SMSLog
 from django.utils.html import format_html # برای نمایش لینک‌ها یا تصاویر
 from django.urls import reverse # برای تولید آدرس به صورت خودکار
 
@@ -240,3 +240,16 @@ class DebtorsAdmin(ModelAdminJalaliMixin, admin.ModelAdmin):
         """
         super().save_model(request, obj, form, change)
         obj.update_vip_status()
+
+
+@admin.register(SMSLog)
+class SMSLogAdmin(admin.ModelAdmin):
+    list_display = ('user', 'subscription', 'sent_date', 'get_user_full_name')
+    list_filter = ('sent_date', 'user', 'subscription')
+    search_fields = ('user__first_name', 'user__last_name', 'subscription__user__first_name')
+    # فیلدهای خواندنی برای جلوگیری از تغییر تصادفی
+    readonly_fields = ('user', 'subscription', 'sent_date')
+    def get_user_full_name(self, obj):
+        return f"{obj.user.first_name} {obj.user.last_name}"
+    
+    get_user_full_name.short_description = 'نام کاربر' # عنوان ستون
