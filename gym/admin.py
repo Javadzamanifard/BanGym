@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Coach, GymInfo, GymImage 
+from .models import Coach, GymInfo, GymImage, Plan
 from django.utils.html import format_html # برای نمایش لینک‌ها یا تصاویر
 from django.urls import reverse # برای تولید آدرس به صورت خودکار
 
@@ -89,3 +89,39 @@ class CoachAdmin(admin.ModelAdmin):
     # برای جلوگیری از تغییر تصادفی نام کاربر در این مدل
     # در صورت نیاز، می‌توانید 'user' را به fields_readonly اضافه کنید
     # readonly_fields = ('slug',)
+
+
+@admin.register(Plan)
+class PlanAdmin(admin.ModelAdmin):
+    list_display = (
+        "title",
+        "duration",
+        "price",
+        "get_final_price",
+        "discount_type",
+        "discount_value",
+        "max_users",
+        "is_active"
+    )
+    list_filter = (
+        "duration",
+        "discount_type",
+        "is_active"
+    )
+    search_fields = (
+        "title",
+        "slug"
+    )
+    prepopulated_fields = {
+        "slug": ("title",)
+    }
+    ordering = ("price",)
+    list_editable = (
+        "price",
+        "discount_value",
+        "is_active"
+    )
+
+    def get_final_price(self, obj):
+        return f"{obj.get_final_price():,} تومان"
+    get_final_price.short_description = "قیمت بعد تخفیف"

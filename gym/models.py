@@ -1,6 +1,7 @@
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 from django.utils.text import slugify
+from django.core.exceptions import ValidationError
 
 from accounts.models import CustomUser 
 
@@ -10,6 +11,7 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 from ckeditor.fields import RichTextField
 from django_jalali.db import models as jmodels
+from decimal import Decimal
 
 
 # --- مدل اصلی اطلاعات باشگاه (Singleton) ---
@@ -162,3 +164,118 @@ class Coach(models.Model):
     class Meta:
         verbose_name = 'مربی'
         verbose_name_plural = 'مربیان'
+
+
+class Plan(models.Model):
+    DURATION_CHOICES = [
+        (1, '۱ ماهه'),
+        (3, '۳ ماهه'),
+        (6, '۶ ماهه'),
+        (12, '۱ ساله'),
+    ]
+    DISCOUNT_TYPE_CHOICES = [
+        ('percent', 'درصدی'),
+        ('fixed', 'مبلغ ثابت'),
+    ]
+    title = models.CharField(
+        max_length=100,
+        verbose_name="نام پلن"
+    )
+    duration = models.PositiveSmallIntegerField(
+        choices=DURATION_CHOICES,
+        verbose_name="مدت اشتراک (ماه)"
+    )
+    price = models.DecimalField(
+        max_digits=8,
+        decimal_places=0,
+        verbose_name="قیمت (تومان)"
+    )
+    discount_type = models.CharField(
+        max_length=10,
+        choices=DISCOUNT_TYPE_CHOICES,
+        blank=True,
+        null=True,
+        verbose_name="نوع تخفیف"
+    )
+    discount_value = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        blank=True,
+        null=True,
+        verbose_name="مقدار تخفیف (درصد یا تومان)"
+    )
+    max_users = models.PositiveIntegerField(
+        default=1,
+        verbose_name="تعداد ورزشکار مجاز"
+    )
+    
+    # description = models.TextField(
+    #     blank=True,
+    #     null=True,
+    #     verbose_name="توضیحات"
+    # )
+    description = RichTextField(
+        blank=True,
+        null=True,
+        verbose_name="توضیحات"
+    )
+    is_active = models.BooleanField(
+        default=True,
+        verbose_name="فعال"
+    )
+    created_at = models.DateTimeField(
+        auto_now_add=True
+    )
+    updated_at = models.DateTimeField(
+        auto_now=True
+    )
+    slug = models.SlugField(
+        unique=True,
+        blank=True,
+        allow_unicode=True
+        )
+    
+    
+    class Meta:
+        verbose_name = "پلن اشتراک"
+        verbose_name_plural = "پلن‌های اشتراک"
+        ordering = ['price']
+    
+    def __str__(self):
+        return f"{self.title} - {self.get_duration_display()}"
+    
+    # ---------------------- VALIDATION ----------------------
+    def clean(self):
+        """
+        اعتبارسنجی برای جلوگیری از تخفیف اشتباه
+        """
+        if self.discount_type == 'percent':
+            if self.discount_value and (self.discount_value < 0 or self.discount_value > 100):
+                raise ValidationError("تخفیف درصد باید بین ۰ تا ۱۰۰ باشد.")
+        if self.discount_type == 'fixed':
+            if self.discount_value and self.discount_value > self.price:
+                raise ValidationError("تخفیف مبلغ ثابت نباید بیشتر از قیمت باشد.")
+    
+    # ---------------------- SAVE ----------------------
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.title, allow_unicode=True)
+        super().save(*args, **kwargs)
+    
+    # ---------------------- FINAL PRICE ----------------------
+    def get_final_price(self):
+        """
+        محاسبه قیمت بعد از تخفیف
+        """
+        original_price = Decimal(self.price)
+        if not self.discount_type or not self.discount_value:
+            return original_price
+        
+        if self.discount_type == 'percent':
+            discount_amount = original_price * (self.discount_value / Decimal('100'))
+            final_price = original_price - discount_amount
+        
+        elif self.discount_type == 'fixed':
+            final_price = original_price - Decimal(self.discount_value)
+        
+        return max(final_price, Decimal('0'))
