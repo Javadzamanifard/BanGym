@@ -6,6 +6,96 @@ from accounts.models import CustomUser
 
 from ckeditor.fields import RichTextField
 
+from django.db import models
+from django.utils.translation import gettext_lazy as _
+from ckeditor.fields import RichTextField
+from django_jalali.db import models as jmodels
+
+
+# --- مدل اصلی اطلاعات باشگاه (Singleton) ---
+class GymInfo(models.Model):
+    name = models.CharField(
+        max_length=100,
+        default='باشگاه بان',
+        verbose_name='نام باشگاه'
+    )
+    tagline = models.CharField(
+        max_length=255,
+        blank=True,
+        verbose_name='شعار یا تگ‌لاین'
+    )
+    description = RichTextField(
+        verbose_name='توضیحات کامل باشگاه',
+        help_text='درباره تاریخچه، امکانات و اهداف باشگاه بنویسید.'
+    )
+    address = models.CharField(
+        max_length=255,
+        verbose_name='آدرس کامل'
+    )
+    phone = models.CharField(
+        max_length=15,
+        verbose_name='شماره تماس اصلی'
+    )
+    email = models.EmailField(
+        blank=True,
+        verbose_name='ایمیل پشتیبانی'
+    )
+    
+    # ساعات کاری
+    hours_weekdays = models.CharField(
+        max_length=100,
+        default='شنبه تا پنجشنبه: ۷ صبح تا ۱۱ شب',
+        verbose_name='ساعات کاری روزهای هفته'
+    )
+    hours_weekend = models.CharField(
+        max_length=100,
+        default='جمعه: ۱۰ صبح تا ۶ عصر',
+        verbose_name='ساعات کاری آخر هفته'
+    )
+    
+    
+    class Meta:
+        verbose_name = 'اطلاعات عمومی باشگاه'
+        verbose_name_plural = 'اطلاعات عمومی باشگاه'
+        
+    def __str__(self):
+        return self.name
+    
+    def get_main_image(self):
+        return self.gallery.filter(is_main=True).first()
+
+
+
+class GymImage(models.Model):
+    gym_info = models.ForeignKey(
+        GymInfo,
+        on_delete=models.CASCADE,
+        related_name='gallery', # برای دسترسی آسان: gym_info.gallery.all()
+        verbose_name='باشگاه مرتبط'
+    )
+    image = models.ImageField(
+        upload_to='gym_gallery/',
+        verbose_name='تصویر'
+    )
+    caption = models.CharField(
+        max_length=255,
+        blank=True,
+        verbose_name='توضیحات تصویر (اختیاری)'
+    )
+    is_main = models.BooleanField(
+        default=False,
+        verbose_name='تصویر اصلی برای نمایش'
+    )
+    
+    class Meta:
+        verbose_name = 'تصویر گالری'
+        verbose_name_plural = 'گالری تصاویر'
+        ordering = ['-is_main', 'id']
+        
+    def __str__(self):
+        return f"تصویر گالری {self.id}"
+
+
 
 # --- CHOICES ---
 class Specialty(models.TextChoices):

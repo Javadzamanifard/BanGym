@@ -31,9 +31,9 @@
           </button>
           <ul class="dropdown-menu">
             {% if user.is_authenticated %}
-              {% comment %} {% if user.profile.slug %} {% endcomment %}
-                  <li><a href="{% url 'profiles:detail' user.profile.slug %}">پروفایل من</a></li>
-              {% comment %} {% endif %} {% endcomment %}
+              {% if user.profile.slug %}
+                  <li><a href="{% url 'profiles:detail' user.profile.slug %}">پروفایل من</a></li> 
+              {% endif %} 
             {% endif %}
 
             <li><a href="{% url 'account_change_password' %}">تغییر رمز عبور</a></li>

@@ -1,0 +1,58 @@
+{% extends "_base.html" %}
+{% load static %}
+
+{% block title %}گالری تصاویر - {{ gym_info.name }}{% endblock %}
+
+{% block CSS %}
+<link rel="stylesheet" href="{% static 'css/gallery.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="gallery-header py-5 text-center">
+  <div class="container">
+    <h1 class="display-5 fw-bold text-white">📸 گالری {{ gym_info.name }}</h1>
+    <p class="lead text-white-50 mt-2">
+      {{ images.count }} تصویر از فضای باشگاه، تجهیزات، مربیان و لحظات تمرینی
+    </p>
+    <a href="{% url 'pages:home' %}" class="btn btn-light mt-3">
+      <i class="bi bi-arrow-right me-1"></i> بازگشت به صفحه اصلی
+    </a>
+  </div>
+</div>
+
+<div class="container py-5">
+  {% if images %}
+    <div class="gallery-grid" id="galleryGrid">
+      {% for image in images %}
+        <div class="gallery-item">
+          <div class="gallery-img-wrapper">
+            <img 
+              src="{{ image.image.url }}" 
+              alt="{% if image.caption %}تصویر: {{ image.caption }}{% else %}تصویری از {{ gym_info.name }}{% endif %}"
+              loading="lazy"
+            >
+            <div class="overlay">
+              <div class="overlay-content">
+                <i class="bi bi-search"></i>
+              </div>
+            </div>
+          </div>
+          {% if image.caption %}
+            <div class="gallery-caption">
+              {{ image.caption }}
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="text-center py-5">
+      <div class="mb-4">
+        <i class="bi bi-images" style="font-size: 3rem; color: #ccc;"></i>
+      </div>
+      <h4 class="text-muted">عکسی برای نمایش وجود ندارد</h4>
+      <p class="text-muted">مدیر سیستم هنوز تصویری برای باشگاه آپلود نکرده است.</p>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

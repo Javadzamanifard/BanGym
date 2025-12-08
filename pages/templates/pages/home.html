@@ -1,20 +1,27 @@
 {% extends "_base.html" %}
-{% load static %}
+{% load static jalali_tags %}
+{% load i18n %}
+{% load humanize convert_EnNum_to_FaNum %}
 
-{% block title %}خانه - باشگاه بدنسازی بان{% endblock %}
+{% block title %}خانه - {{ gym_info.name }}{% endblock %}
 
 {% block CSS %}
 <link rel="stylesheet" href="{% static 'css/home.css' %}">
-{% endblock %}
+{% endblock CSS %}
 
 {% block content %}
+
 <!-- HERO -->
 <header class="hero">
   <div class="hero-overlay"></div>
   <div class="hero-inner container">
     <div class="hero-left">
-      <h1 class="hero-title">باشگاه بدنسازی بان</h1>
-      <p class="hero-sub">با برنامه‌های تمرینی اختصاصی، مربیان حرفه‌ای و تجهیزات روز دنیا — مسیرتان به بهترین نسخه‌ی خودتان همین‌جا شروع می‌شود.</p>
+      <h1 class="hero-title">{{ gym_info.name }}</h1>
+      {% if gym_info.tagline %}
+      <p class="hero-sub">{{ gym_info.tagline }}</p>
+      {% else %}
+      <p class="hero-sub">باشگاه با برنامه‌های تمرینی اختصاصی و مربیان حرفه‌ای</p>
+      {% endif %}
 
       <div class="hero-actions">
         {% if not user.is_authenticated %}
@@ -27,9 +34,8 @@
     </div>
 
     <div class="hero-right">
-      <!-- تصویر یا کارت کوتاه اطلاعات -->
       <div class="hero-card">
-        <img src="{% static 'images/BanGym.png' %}" alt="مربی باشگاه" class="hero-img">
+        <img src="{% static 'images/BanGym.png' %}" alt="باشگاه" class="hero-img">
         <div class="hero-card-body">
           <h4>شروع با جلسه آزمایشی رایگان</h4>
           <p>تمرین اول را رایگان تجربه کن — رزرو سریع، ظرفیت محدود.</p>
@@ -39,10 +45,64 @@
   </div>
 </header>
 
-<!-- FEATURES (row cards) -->
-<section class="container section">
-  <h2 class="section-title">امکانات باشگاه</h2>
+<!-- ABOUT / INFO باشگاه -->
+<section class="about-gym-section">
+  <div class="about-gym-container">
 
+    <h2 class="about-gym-title">درباره {{ gym_info.name }}</h2>
+
+    <p class="about-gym-description">
+      {{ gym_info.description|safe }}
+    </p>
+
+    <div class="about-gym-card">
+      <div class="about-gym-item">
+        <span>📍 آدرس:</span>
+        <p>{{ gym_info.address }}</p>
+      </div>
+
+      <div class="about-gym-item">
+        <span>📞 تلفن:</span>
+        <p>{{ gym_info.phone }}</p>
+      </div>
+
+      {% if gym_info.email %}
+      <div class="about-gym-item">
+        <span>✉️ ایمیل:</span>
+        <p>{{ gym_info.email }}</p>
+      </div>
+      {% endif %}
+
+      <div class="about-gym-item">
+        <span>⏰ ساعات کاری:</span>
+        <p>
+          {{ gym_info.hours_weekdays }}  
+          |  
+          {{ gym_info.hours_weekend }}
+        </p>
+      </div>
+    </div>
+
+    <div class="gallery-button-wrapper">
+
+      <a href="{% url 'gym:gallery' %}" class="about-gym-gallery-btn">
+        <i class="bi bi-images"></i>
+        مشاهده گالری باشگاه
+      </a>
+
+      <p class="about-gym-gallery-info">
+        بیش از {{ gym_info.gallery.count }} تصویر از فضای باشگاه و تجهیزات حرفه‌ای
+      </p>
+
+    </div>
+
+  </div>
+</section>
+
+
+
+<section class="container section my-5 mt-1">
+  <h2 class="section-title">امکانات باشگاه</h2>
   <div class="features">
     <div class="feature-row">
       <div class="feature-icon"><i class="bi bi-dumbbell"></i></div>
@@ -78,46 +138,41 @@
   </div>
 </section>
 
-<!-- TRAINERS (row cards) -->
-<section class="container section">
+<!-- TRAINERS (مربیان) -->
+<section class="container section my-5">
   <h2 class="section-title">مربیان ما</h2>
-<div class="container my-5" dir="rtl">
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+      {% for coach in coaches %}
+          <div class="col">
+              <div class="card h-100 shadow-sm coach-card">
+                  <div class="card-body text-center">
+                      <img src="{% if coach.user.profile.avatar %}{{ coach.user.profile.avatar.url }}{% else %}{% static 'img/default-avatar.png' %}{% endif %}"
+                           alt="{{ coach.user.fullname|default:coach.user.username }}" 
+                           class="rounded-circle mb-3" 
+                           style="width: 100px; height: 100px; object-fit: cover;">
+                      
+                      <h5 class="card-title fw-bold">{{ coach.user.fullname|default:coach.user.username }}</h5>
+                      <p class="text-primary">{{ coach.get_specialty_display }}</p>
+                      
+                      <div class="rating mb-3">
+                          <i class="bi bi-star-fill text-warning"></i>
+                          <span class="fw-bold">{{ coach.average_rating|floatformat:1 }}</span>
+                      </div>
 
-    <div class="row row-cols-1 row-cols-md-3 g-4">
-        {% for coach in coaches %}
-            <div class="col">
-                <div class="card h-100 shadow-sm coach-card">
-                    <div class="card-body text-center">
-                        {# تصویر آواتار مربی #}
-                        <img src="{% if coach.user.profile.avatar %}{{ coach.user.profile.avatar.url }}{% else %}{% static 'img/default-avatar.png' %}{% endif %}"
-                             alt="{{ coach.user.fullname|default:coach.user.username }}" 
-                             class="rounded-circle mb-3" 
-                             style="width: 100px; height: 100px; object-fit: cover;">
-                        
-                        <h5 class="card-title fw-bold">{{ coach.user.fullname|default:coach.user.username }}</h5>
-                        <p class="text-primary">{{ coach.get_specialty_display }}</p>
-                        
-                        <div class="rating mb-3">
-                            <i class="bi bi-star-fill text-warning"></i>
-                            <span class="fw-bold">{{ coach.average_rating|floatformat:1 }}</span>
-                        </div>
-
-                        {# دکمه مشاهده جزئیات که به ویوی coach_detail می‌رود #}
-                        <a href="{% url 'gym:coach_detail' coach_slug=coach.slug %}" class="btn btn-outline-primary w-100">
-                            مشاهده پروفایل
-                        </a>
-                    </div>
-                </div>
-            </div>
-        {% empty %}
-            <p>در حال حاضر مربی فعالی در سیستم ثبت نشده است.</p>
-        {% endfor %}
-    </div>
-</div>
+                      <a href="{% url 'gym:coach_detail' coach_slug=coach.slug %}" class="btn btn-outline-primary w-100">
+                          مشاهده پروفایل
+                      </a>
+                  </div>
+              </div>
+          </div>
+      {% empty %}
+          <p>در حال حاضر مربی فعالی در سیستم ثبت نشده است.</p>
+      {% endfor %}
+  </div>
 </section>
 
-<!-- PLANS / CTA BAR -->
-<section class="cta-bar">
+<!-- CTA BAR -->
+<section class="cta-bar my-5">
   <div class="container cta-inner">
     <div class="cta-text">
       <h3>آماده‌ای شروع کنی؟ جلسه اول رایگان!</h3>
@@ -133,5 +188,4 @@
     </div>
   </div>
 </section>
-
 {% endblock %}

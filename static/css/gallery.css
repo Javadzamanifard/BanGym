@@ -1,0 +1,123 @@
+/* ==============================
+      ULTRA PREMIUM GALLERY
+      (3D, Glass, Motion Blur)
+============================== */
+
+/* ---- PAGE BG ---- */
+body {
+  background: linear-gradient(135deg, #fafafa, #f0f0f0);
+  font-family: "IRANSans", sans-serif;
+}
+
+/* ---- HEADER ---- */
+.gallery-header {
+  background: linear-gradient(135deg, rgba(255,120,0,0.8), rgba(255,175,0,0.85)),
+              url("https://images.unsplash.com/photo-1599058917212-d750089bc49e") center/cover fixed;
+  border-radius: 0 0 40px 40px;
+  box-shadow: 0 12px 60px rgba(0,0,0,0.25);
+}
+
+/* ---- GRID ---- */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+  gap: 32px;
+  padding-bottom: 40px;
+}
+
+/* ---- ITEM ---- */
+.gallery-item {
+  position: relative;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(12px);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 18px 50px rgba(0,0,0,0.12);
+  transition: transform .45s cubic-bezier(.23,1,.32,1), 
+              box-shadow .45s cubic-bezier(.23,1,.32,1);
+}
+
+/* 3D hover */
+.gallery-item:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: 0 28px 65px rgba(0,0,0,0.18);
+}
+
+/* ---- IMAGE ---- */
+.gallery-img-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery-img-wrapper img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(.23,1,.32,1),
+              filter 1s ease;
+  transform: scale(1.02);
+}
+
+/* realistic zoom + blur */
+.gallery-item:hover img {
+  transform: scale(1.18);
+  filter: brightness(.85) contrast(1.1);
+}
+
+/* ---- GRADIENT OVERLAY ---- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, rgba(0,0,0,.0), rgba(0,0,0,.6));
+  opacity: 0;
+  transition: opacity .45s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.gallery-item:hover .overlay {
+  opacity: 1;
+}
+
+/* ---- ICON ---- */
+.overlay-content {
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(6px);
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  box-shadow: 0 8px 25px rgba(255,150,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+}
+
+/* ---- CAPTION ---- */
+.gallery-caption {
+  padding: 16px 18px;
+  text-align: center;
+  font-size: 15px;
+  color: #555;
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(6px);
+  border-top: 1px solid rgba(255,255,255,0.7);
+}
+
+/* ---- SCROLL ANIMATION ---- */
+.gallery-item {
+  opacity: 0;
+  transform: translateY(30px) scale(.95);
+  animation: appear .9s forwards cubic-bezier(.23,1,.32,1);
+}
+
+.gallery-item:nth-child(odd) { animation-delay: .15s; }
+.gallery-item:nth-child(even) { animation-delay: .32s; }
+
+@keyframes appear {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

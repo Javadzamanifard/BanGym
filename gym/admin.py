@@ -1,7 +1,43 @@
 from django.contrib import admin
-from .models import Coach
+from .models import Coach, GymInfo, GymImage 
 from django.utils.html import format_html # برای نمایش لینک‌ها یا تصاویر
 from django.urls import reverse # برای تولید آدرس به صورت خودکار
+
+
+# --- Inline برای گالری تصاویر ---
+class GymImageInline(admin.TabularInline):
+    model = GymImage
+    extra = 0
+    fields = ('image', 'caption', 'is_main')
+    verbose_name_plural = 'گالری تصاویر باشگاه'
+
+
+# --- کلاس ModelAdmin برای GymInfo ---
+@admin.register(GymInfo)
+class GymInfoAdmin(admin.ModelAdmin):
+    inlines = [GymImageInline] 
+
+    list_display = ('name', 'phone', 'address', 'hours_weekdays')
+    search_fields = ('name', 'address', 'phone')
+    
+    # تنظیم فیلدها در فرم ویرایش
+    fieldsets = (
+        ('اطلاعات پایه', {
+            'fields': ('name', 'tagline', 'description'),
+        }),
+        ('تماس و آدرس', {
+            'fields': ('address', 'phone', 'email'),
+        }),
+        ('ساعات کاری', {
+            'fields': ('hours_weekdays', 'hours_weekend'),
+        }),
+    )
+    def has_add_permission(self, request):
+        # اگر رکورد GymInfo از قبل در دیتابیس وجود داشته باشد، دکمه "افزودن" را پنهان می‌کند.
+        if self.model.objects.count() > 0:
+            return False
+        return super().has_add_permission(request)
+
 
 
 # --- کلاس ModelAdmin برای Coach ---

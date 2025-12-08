@@ -1,5 +1,5 @@
 from django.shortcuts import render, get_object_or_404
-from .models import Coach
+from .models import Coach,GymInfo
 
 
 def coach_list_view(request):
@@ -25,3 +25,10 @@ def coach_detail_view(request, coach_slug):
     return render(request, 'gym/coach_detail.html', context)
 
 
+def gym_gallery_view(request):
+    gym_info = get_object_or_404(GymInfo, pk=1)  # چون GymInfo سینگلتون هست
+    images = gym_info.gallery.all()
+    return render(request, 'gym/gallery.html', {
+        'gym_info': gym_info,
+        'images': images
+    })
