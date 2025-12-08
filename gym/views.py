@@ -1,5 +1,5 @@
 from django.shortcuts import render, get_object_or_404
-from .models import Coach,GymInfo
+from .models import Coach,GymInfo, Plan
 
 
 def coach_list_view(request):
@@ -32,3 +32,12 @@ def gym_gallery_view(request):
         'gym_info': gym_info,
         'images': images
     })
+
+def plan_list(request):
+    plans = Plan.objects.filter(is_active=True).order_by('price')
+    return render(request, 'gym/plans.html', {'plans': plans})
+
+
+def plan_detail(request, slug):
+    plan = get_object_or_404(Plan, slug=slug, is_active=True)
+    return render(request, 'gym/plan_detail.html', {'plan': plan})

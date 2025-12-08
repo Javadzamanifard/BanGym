@@ -1,0 +1,51 @@
+{% extends "_base.html" %}
+{% load static %}
+
+{% block title %}جزئیات پلن - {{ plan.title }}{% endblock %}
+
+{% block CSS %}
+<link rel="stylesheet" href="{% static 'css/plans.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="plan-detail-section container py-5">
+
+  <div class="text-center mb-5">
+    <h1 class="fw-bold">{{ plan.title }}</h1>
+    <p class="text-muted">مدت: {{ plan.get_duration_display }}</p>
+  </div>
+
+  <div class="plan-detail-card mx-auto">
+
+    {% if plan.get_final_price < plan.price %}
+    <div class="ribbon">تخفیف ویژه</div>
+    {% endif %}
+
+    <div class="plan-price text-center mb-4">
+      {% if plan.discount_value %}
+        <div class="old-price">{{ plan.price|floatformat:0 }} تومان</div>
+        <div class="new-price">{{ plan.get_final_price|floatformat:0 }} تومان</div>
+      {% else %}
+        <div class="new-price">{{ plan.price|floatformat:0 }} تومان</div>
+      {% endif %}
+    </div>
+
+    <ul class="plan-detail-features">
+      <li>👤 تعداد ورزشکار مجاز: {{ plan.max_users }}</li>
+      {% if plan.description %}
+      <li>📌 توضیحات: {{ plan.description|safe }}</li>
+      {% endif %}
+      <li>🕒 مدت زمان اشتراک: {{ plan.get_duration_display }}</li>
+    </ul>
+
+    <div class="text-center mt-4">
+      {% comment %} <a href="{% url 'plans:purchase' plan.slug %}" class="btn-plan-buy"> {% endcomment %}
+      <a href="#" class="btn-plan-buy">
+        💳 خرید اشتراک
+      </a>
+    </div>
+
+  </div>
+
+</section>
+{% endblock %}

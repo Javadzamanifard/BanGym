@@ -1,0 +1,55 @@
+{% extends "_base.html" %}
+{% load static %}
+
+{% block title %}پلن‌های اشتراک{% endblock %}
+
+{% block CSS %}
+<link rel="stylesheet" href="{% static 'css/plans.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="plans-section container py-5">
+
+  <div class="text-center mb-5">
+    <h1 class="fw-bold">پلن‌های اشتراک</h1>
+    <p class="text-muted">انتخاب کنید و شروع کنید 💪</p>
+  </div>
+
+  <div class="plan-grid">
+    {% for plan in plans %}
+    <div class="plan-card {% if plan.get_final_price < plan.price %}discounted{% endif %}">
+      
+      {% if plan.get_final_price < plan.price %}
+      <div class="ribbon">تخفیف ویژه</div>
+      {% endif %}
+
+      <div class="plan-header">
+        <h3>{{ plan.title }}</h3>
+        <span class="plan-duration">{{ plan.get_duration_display }}</span>
+      </div>
+
+      <div class="plan-price">
+        {% if plan.discount_value %}
+          <div class="old-price">{{ plan.price|floatformat:0 }} تومان</div>
+          <div class="new-price">{{ plan.get_final_price|floatformat:0 }} تومان</div>
+        {% else %}
+          <div class="new-price">{{ plan.price|floatformat:0 }} تومان</div>
+        {% endif %}
+      </div>
+
+      <ul class="plan-features">
+        <li>👤 تا {{ plan.max_users }} ورزشکار</li>
+        {% if plan.description %}
+        <li>📌 {{ plan.description|safe }}</li>
+        {% endif %}
+      </ul>
+
+      <!-- دکمه مشاهده جزئیات -->
+      <a href="{% url 'gym:detail' plan.slug %}" class="plan-btn">مشاهده جزئیات</a>
+        
+    </div>
+    {% endfor %}
+  </div>
+
+</section>
+{% endblock %}
