@@ -377,11 +377,16 @@ class Debtors(models.Model):
         default=False,
         verbose_name='وضعیت VIP'
     )
+    overdue_strikes = models.PositiveIntegerField(
+        default=0,
+        verbose_name='تعداد دفعات دیرکرد بیش از ۷ روز'
+    )
     created_at = jmodels.jDateTimeField(auto_now_add=True)
     updated_at = jmodels.jDateTimeField(auto_now=True)
     
     DAILY_FEE = 70000  # تومان
-    VIP_THRESHOLD_DAYS = 7  # اگر بدهی بیشتر از 7 روز باشه، VIP نباشه
+    VIP_THRESHOLD_DAYS = 7  # اگر بدهی بیشتر از 7 روز باشه، VIP 
+    VIP_THRESHOLD_COUNTER = 3 #  اگر بدهی بیشتر از 3 بار تکرار شود 
     
     
     class Meta:
@@ -409,17 +414,15 @@ class Debtors(models.Model):
         """مبلغ بدهی را برمی‌گرداند."""
         return self.get_debt_days() * self.DAILY_FEE
     
-    def update_vip_status(self, save=True):
-        """
-        بروزرسانی وضعیت VIP
-        """
+    def update_overdue_strikes(self, save=True):
+        """اگر بدهی از ۷ روز گذشت، یک بار ثبت شود."""
         debt_days = self.get_debt_days()
-        new_status = debt_days <= self.VIP_THRESHOLD_DAYS
-        if self.is_vip != new_status:
-            self.is_vip = new_status
+        if debt_days > self.VIP_THRESHOLD_DAYS:
+            self.overdue_strikes += 1
             if save:
-                self.save(update_fields=['is_vip'])
-        return self.is_vip
+                self.save(update_fields=['overdue_strikes'])
+            return True
+        return False
     
     def is_in_good_standing(self):
         """آیا عضو بدون بدهی است؟"""

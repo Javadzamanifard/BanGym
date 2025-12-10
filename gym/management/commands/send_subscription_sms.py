@@ -33,12 +33,14 @@ class Command(BaseCommand):
                 message = f"🏋️‍♂️ باشگاه Ban: امروز آخرین روز اشتراک '{sub.plan.title}' شماست."
             # پیام‌های پس از پایان اشتراک
             elif days_diff < 0:
+                debtor, created = Debtors.objects.get_or_create(user=user)
                 debt_days = -days_diff
                 debt_amount = debt_days * DAILY_FEE
                 if debt_days <= 7:
                     message = f"⚠️ باشگاه Ban: {debt_days} روز از پایان اشتراک '{sub.plan.title}' شما گذشته. بدهی: {debt_amount:,} تومان"
                     sub.is_active = False
                     sub.save(update_fields=['is_active'])
+                    debtor.update_overdue_strikes()
                 else:
                     message = f"❌ باشگاه Ban: بدهی شما بیش از ۷ روز است. اشتراک VIP غیرفعال شد. بدهی: {debt_amount:,} تومان"
             
