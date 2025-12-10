@@ -39,8 +39,8 @@
     </ul>
 
     <div class="text-center mt-4">
-      {% comment %} <a href="{% url 'plans:purchase' plan.slug %}" class="btn-plan-buy"> {% endcomment %}
-      <a href="#" class="btn-plan-buy">
+      <a href="{% url 'payment:start_payment' plan.slug %}" class="btn-plan-buy">
+      {% comment %} <a href="#" class="btn-plan-buy"> {% endcomment %}
         💳 خرید اشتراک
       </a>
     </div>

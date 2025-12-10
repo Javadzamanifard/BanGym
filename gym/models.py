@@ -15,6 +15,8 @@ from decimal import Decimal
 from datetime import timedelta
 from jdatetime import date as jdate
 
+from payment.models import Payment
+
 
 # --- مدل اصلی اطلاعات باشگاه (Singleton) ---
 class GymInfo(models.Model):
@@ -318,6 +320,15 @@ class Subscription(models.Model):
         default=True,
         verbose_name='فعال'
     )
+    payment = models.ForeignKey(
+        Payment,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='related_subscriptions',
+        verbose_name='پرداخت مرتبط'
+    )
+    
     created_at = jmodels.jDateTimeField(auto_now_add=True)
     updated_at = jmodels.jDateTimeField(auto_now=True)
     
