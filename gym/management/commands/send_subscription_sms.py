@@ -37,6 +37,8 @@ class Command(BaseCommand):
                 debt_amount = debt_days * DAILY_FEE
                 if debt_days <= 7:
                     message = f"⚠️ باشگاه Ban: {debt_days} روز از پایان اشتراک '{sub.plan.title}' شما گذشته. بدهی: {debt_amount:,} تومان"
+                    sub.is_active = False
+                    sub.save(update_fields=['is_active'])
                 else:
                     message = f"❌ باشگاه Ban: بدهی شما بیش از ۷ روز است. اشتراک VIP غیرفعال شد. بدهی: {debt_amount:,} تومان"
             
