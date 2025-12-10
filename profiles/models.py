@@ -17,6 +17,7 @@ class Profile(models.Model):
     # created_at = models.DateTimeField(auto_now_add=True)
     created_at = jmodels.jDateTimeField(auto_now_add=True)
     slug = models.SlugField(blank=True, null=True, unique=True)
+    is_coach = models.BooleanField(default=False)
     
     
     def __str__(self):

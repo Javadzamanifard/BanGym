@@ -1,8 +1,9 @@
-from django.shortcuts import render, get_object_or_404
-from .models import Coach,GymInfo, Plan, Subscription, SMSLog
-from django.utils import timezone
-from django.core.management.base import BaseCommand
+from django.shortcuts import render, get_object_or_404, redirect
+
+from accounts.models import CustomUser
+from .models import Coach,GymInfo, Plan, Subscription, SMSLog, CoachSessionRequest
 from django.contrib.auth.decorators import login_required
+from django.contrib import messages
 
 from .services import send_sms
 from jdatetime import date as jdate
@@ -64,3 +65,36 @@ def my_subscriptions(request):
         'subscription': subscription
     }
     return render(request, 'gym/my_subscription.html', context)
+
+
+@login_required
+def request_coach_session(request, coach_slug):
+    coach = get_object_or_404(Coach, slug=coach_slug)
+    
+    # جلوگیری از درخواست تکراری در حالت pending
+    existing = CoachSessionRequest.objects.filter(
+        user=request.user,
+        coach=coach,
+        status='pending'
+    ).exists()
+    
+    if existing:
+        messages.warning(request, "شما قبلاً درخواست داده‌اید و هنوز پاسخ داده نشده است.")
+    else:
+        CoachSessionRequest.objects.create(user=request.user, coach=coach)
+        messages.success(request, "درخواست شما ارسال شد. مربی به زودی با شما تماس می‌گیرد.")
+    
+    return redirect('pages:home')
+
+
+from django.core.exceptions import ObjectDoesNotExist
+@login_required
+def coach_requests(request):
+    try:
+        current_coach = request.user.coach_profile  # استفاده از related_name در OneToOneField
+    except ObjectDoesNotExist:
+        messages.error(request, "شما به عنوان مربی شناخته نمی‌شوید.")
+        return redirect('pages:home')
+    requests = current_coach.coach_session_requests.select_related('user').order_by('-created_at')
+    
+    return render(request, 'gym/coach_requests.html', {'requests': requests})

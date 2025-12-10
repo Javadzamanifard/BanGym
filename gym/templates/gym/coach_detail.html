@@ -46,8 +46,7 @@
                     <span>{{ coach.user.date_joined|to_jalali:'%Y/%m/%d' }}</span>
                 </div>
             </div>
-
-            <a href="#" class="btn reserve-btn">
+            <a href="{% url 'gym:request_coach_session' coach.slug %}" class="btn reserve-btn">
                 رزرو جلسه با {{ coach.user.first_name|default:coach.user.username }}
                 <span class="btn-hover-effect"></span>
             </a>

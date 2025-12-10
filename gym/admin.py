@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Coach, GymInfo, GymImage, Plan, Subscription, Debtors, SMSLog
+from .models import Coach, GymInfo, GymImage, Plan, Subscription, Debtors, SMSLog, CoachSessionRequest
 from django.utils.html import format_html # برای نمایش لینک‌ها یا تصاویر
 from django.urls import reverse # برای تولید آدرس به صورت خودکار
 
@@ -253,3 +253,60 @@ class SMSLogAdmin(admin.ModelAdmin):
         return f"{obj.user.first_name} {obj.user.last_name}"
     
     get_user_full_name.short_description = 'نام کاربر' # عنوان ستون
+@admin.register(CoachSessionRequest)
+class CoachSessionRequestAdmin(admin.ModelAdmin):
+    list_display = [
+        'user_username',
+        'user_full_name',
+        'coach_username',
+        'coach_full_name',
+        'status_display',
+        'created_at',
+    ]
+    list_filter = ['status', 'created_at', 'coach']
+    search_fields = [
+        'user__username',
+        'user__first_name',
+        'user__last_name',
+        'coach__user__username',          
+        'coach__user__first_name',       
+        'coach__user__last_name'          
+    ]
+    readonly_fields = ['user', 'coach', 'created_at', 'status']
+
+    def user_username(self, obj):
+        return obj.user.username
+    user_username.short_description = "نام کاربری کاربر"
+
+    def user_full_name(self, obj):
+        return f"{obj.user.first_name} {obj.user.last_name}".strip() or "-"
+    user_full_name.short_description = "نام کامل کاربر"
+
+    def coach_username(self, obj):
+        return obj.coach.user.username  
+    coach_username.short_description = "نام کاربری مربی"
+
+    def coach_full_name(self, obj):
+        user = obj.coach.user
+        return f"{user.first_name} {user.last_name}".strip() or "-"
+    coach_full_name.short_description = "نام کامل مربی"
+
+    def status_display(self, obj):
+        return obj.get_status_display()
+    status_display.short_description = "وضعیت"
+
+    # --- مجوزها ---
+    def has_module_permission(self, request):
+        return request.user.is_superuser
+
+    def has_view_permission(self, request, obj=None):
+        return request.user.is_superuser
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False

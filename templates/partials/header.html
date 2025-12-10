@@ -31,8 +31,9 @@
           </button>
           <ul class="dropdown-menu">
             {% if user.is_authenticated %}
-              {% if user.profile.slug %}
+              {% if user.profile.slug or user.profile.is_coach%}
                 <li><a href="{% url 'profiles:detail' user.profile.slug %}">پروفایل من</a></li> 
+                <li><a href="{% url 'gym:coach_requests' %}">درخواست های من</a></li> 
               {% endif %} 
               <li><a href="{% url 'gym:my_subscriptions' %}">اشتراک های من</a></li> 
             {% endif %}

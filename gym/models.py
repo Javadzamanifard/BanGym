@@ -435,3 +435,41 @@ class SMSLog(models.Model):
         verbose_name = 'لاگ پیامک'
         verbose_name_plural = 'لاگ پیامک‌ها'
         unique_together = ('user', 'subscription', 'sent_date')
+
+
+class CoachSessionRequest(models.Model):
+    STATUS_CHOICES = [
+        ('pending', 'در انتظار'),
+        ('confirmed', 'تأیید شده'),
+        ('cancelled', 'لغو شده'),
+        ('completed', 'تکمیل شده'),
+    ]
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='sent_coach_requests',
+        verbose_name='کاربر درخواست‌دهنده'
+    )
+    coach = models.ForeignKey(
+        Coach,
+        on_delete=models.CASCADE,
+        related_name='coach_session_requests',
+        verbose_name='مربی'
+    )
+    created_at = jmodels.jDateField(auto_now_add=True, verbose_name='تاریخ درخواست')
+    status = models.CharField(
+        max_length=12,
+        choices=STATUS_CHOICES,
+        default='pending',
+        verbose_name='وضعیت'
+    )
+    
+    
+    class Meta:
+        verbose_name = "درخواست جلسه با مربی"
+        verbose_name_plural = "درخواست‌های جلسه با مربی"
+        ordering = ['-created_at']
+    
+    def __str__(self):
+        return f"{self.user.username} → {self.coach.username} ({self.get_status_display()})"
