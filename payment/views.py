@@ -44,7 +44,7 @@ def start_payment(request, slug):
     req_data = {
         "merchant_id": MERCHANT,
         "amount": amount,
-        "callback_url": request.build_absolute_uri(reverse("payment:verify")),
+        "callback_url": request.build_absolute_uri(reverse("payment:verify_payment")),
         "description": f"خرید اشتراک {plan.title}",
         "metadata": {
             "email": user.email or "",
@@ -73,14 +73,14 @@ def start_payment(request, slug):
             return redirect(f"{STARTPAY}{authority}")
         else:
             messages.error(request, f"خطا در درگاه: {data.get('errors', {}).get('message', 'خطای ناشناخته')}")
-            return redirect('gym:plans')
+            return redirect('gym:list')
             
     except requests.exceptions.RequestException as e:
         messages.error(request, "خطا در اتصال به درگاه پرداخت")
-        return redirect('gym:plans')
+        return redirect('gym:list')
     except Exception as e:
         messages.error(request, "خطا در پردازش درخواست")
-        return redirect('gym:plans')
+        return redirect('gym:list')
 
 
 @csrf_exempt

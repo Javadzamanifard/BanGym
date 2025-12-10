@@ -1,0 +1,37 @@
+{% extends "_base.html" %}
+{% load static i18n humanize %}
+
+{% block title %}{% trans 'خطا در پرداخت' %} - {{ block.super }}{% endblock %}
+
+{% block CSS %}
+<link rel="stylesheet" href="{% static 'css/payment_error.css' %}">
+{% endblock CSS %}
+
+{% block content %}
+<div class="container">
+    <div class="error-icon">✗</div>
+    <h1 class="title">{% trans 'خطا در پرداخت' %}</h1>
+    
+    <div class="error-message">
+        <p>{{ message|default:_('خطای ناشناخته رخ داده است') }}</p>
+    </div>
+    
+    <div class="info">
+        <p>{% trans 'لطفاً از اتصال اینترنت خود اطمینان حاصل کنید و دوباره تلاش کنید.' %}</p>
+        <p>{% trans 'در صورت نیاز می‌توانید با پشتیبانی تماس بگیرید.' %}</p>
+    </div>
+    
+    <div class="button-group">
+        <a href="{% url 'gym:plans' %}" class="btn btn-danger">
+            {% trans 'تلاش مجدد' %}
+        </a>
+        {% comment %} <a href="{% url 'pages:contact' %}" class="btn btn-secondary"> {% endcomment %}
+        <a href="#" class="btn btn-secondary">
+            {% trans 'تماس با پشتیبانی' %}
+        </a>
+        <a href="{% url 'pages:home' %}" class="btn btn-outline">
+            {% trans 'بازگشت به خانه' %}
+        </a>
+    </div>
+</div>
+{% endblock content %}

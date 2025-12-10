@@ -1,0 +1,35 @@
+{% extends "_base.html" %}
+{% load static i18n humanize %}
+{% load convert_EnNum_to_FaNum %}
+
+{% block title %}پرداخت موفق - {{ block.super }}{% endblock %}
+
+{% block CSS %}
+    <link rel="stylesheet" href="{% static 'css/payment_success.css' %}">
+{% endblock CSS %}
+
+{% block content %}
+<div class="container">
+    <div class="success-icon">✓</div>
+    <h1 class="title">{% trans 'پرداخت با موفقیت انجام شد!' %}</h1>
+    <div class="info">
+        <p><strong>{% trans 'پلن:' %}</strong> {{ plan.title }}</p>
+        <p><strong>{% trans 'قیمت پرداختی:' %}</strong> {{ plan.get_final_price|en2fa|intcomma:False }} {% trans 'تومان' %}</p>
+        <p><strong>{% trans 'کد پیگیری:' %}</strong> {{ ref_id }}</p>
+        {% if subscription %}
+        <p><strong>{% trans 'تاریخ شروع:' %}</strong> {{ subscription.start_date }}</p>
+        <p><strong>{% trans 'تاریخ پایان:' %}</strong> {{ subscription.end_date }}</p>
+        {% endif %}
+    </div>
+    
+    <p class="success-message">
+        {% trans 'اشتراک شما با موفقیت فعال شده است. از همراهی شما ممنونیم!' %}
+    </p>
+    
+    <div class="button-group">
+        <a href="{% url 'pages:home' %}" class="btn btn-secondary">
+            {% trans 'بازگشت به خانه' %}
+        </a>
+    </div>
+</div>
+{% endblock content %}
